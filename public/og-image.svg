@@ -19,7 +19,7 @@
   <!-- Subtitle -->
   <text x="600" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="white" opacity="0.9">Kostenlos · Open Source · Ohne Abo</text>
   <!-- Features -->
-  <text x="600" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white" opacity="0.75">14 QR-Code Typen · 8 Rahmen-Templates · PNG, SVG, EPS, JPEG</text>
+  <text x="600" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white" opacity="0.75">15 QR-Code Typen · 8 Rahmen-Templates · PNG, SVG, EPS, JPEG</text>
   <!-- Badges -->
   <rect x="310" y="420" width="180" height="44" rx="22" fill="white" opacity="0.15"/>
   <text x="400" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="white">Keine Cookies</text>

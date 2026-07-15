@@ -54,6 +54,13 @@ const ROUTE_SEO: Record<string, { titleDe: string; titleEn: string; descDe: stri
     descEn: 'Create a QR code that opens a pre-filled email. With recipient, subject and message.',
     keywords: 'email qr code, mailto qr code, e-mail qr code erstellen',
   },
+  '/kalender-qr-code': {
+    titleDe: 'Kalender QR-Code Generator (Termin)',
+    titleEn: 'Calendar Event QR Code Generator',
+    descDe: 'Erstelle einen QR-Code, der beim Scannen einen Termin direkt in den Handy-Kalender einträgt (iOS & Android). Mit Titel, Ort, Datum und Uhrzeit.',
+    descEn: 'Create a QR code that adds an event straight to the phone calendar when scanned (iOS & Android). With title, location, date and time.',
+    keywords: 'kalender qr code, termin qr code, event qr code, ical qr code, kalendereintrag qr code, calendar qr code',
+  },
   '/sms-qr-code': {
     titleDe: 'SMS QR-Code Generator',
     titleEn: 'SMS QR Code Generator',
@@ -229,7 +236,7 @@ function getPrerenderedHTML(lang: string): string {
         "@type": "WebApplication",
         "name": "QR-Code Generator",
         "url": "https://qrcode-no-abo.de",
-        "description": "Kostenloser QR-Code Generator ohne Abo. 14 QR-Code Typen, 8 Rahmen-Templates.",
+        "description": "Kostenloser QR-Code Generator ohne Abo. 15 QR-Code Typen, 8 Rahmen-Templates.",
         "applicationCategory": "UtilityApplication",
         "operatingSystem": "Any",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
@@ -279,7 +286,7 @@ ${featuresHtml}
 
     <h3>Features</h3>
     <ul>
-      <li>14 QR-Code Typen</li>
+      <li>15 QR-Code Typen</li>
       <li>8 Rahmen-Templates</li>
       <li>PNG, SVG, EPS, JPEG Export</li>
       <li>100% im Browser</li>
