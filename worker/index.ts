@@ -520,6 +520,7 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
     let counterBody: { type?: string; event?: string } = {};
     if (url.pathname === '/api/counter' && request.method === 'POST') {
       try { counterBody = await request.json(); } catch { /* kein/ungueltiger Body */ }
+      if (counterBody === null || typeof counterBody !== 'object') counterBody = {};
     }
 
     if (isIncrementEndpoint) {
