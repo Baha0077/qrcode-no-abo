@@ -449,6 +449,11 @@ const SECURITY_HEADERS: Record<string, string> = {
 function withSecurityHeaders(response: Response): Response {
   const res = new Response(response.body, response);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
+  // HTML nie edge-cachen: Deploys sofort sichtbar, kein Cache-Purge noetig.
+  // Assets sind content-gehasht (/assets/index-*.js) und bleiben lange cachebar.
+  if ((res.headers.get('Content-Type') || '').includes('text/html')) {
+    res.headers.set('Cache-Control', 'no-store');
+  }
   return res;
 }
 
