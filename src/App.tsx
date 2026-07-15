@@ -7,14 +7,15 @@ import {
   Globe, Linkedin, FileText, Link, Upload, X, Shield, Smartphone,
   CheckCircle2, Zap, Lock, FileDown, FileUp, Wifi, MessageSquare,
   ChevronDown, ArrowLeft, Coffee, MessageCircle, Palette, AlertTriangle,
-  Search, Info
+  Search, Info, Calendar
 } from 'lucide-react';
+import { buildCalendarEvent } from './ical';
 import { LANGUAGES, LangCode } from './i18n';
 import { translations } from './translations';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-type TabType = 'visitenkarte' | 'link' | 'google-review' | 'wifi' | 'email' | 'sms' | 'telefon' | 'whatsapp' | 'instagram' | 'tiktok' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'ean13' | 'ean8' | 'upca' | 'code128' | 'code39' | 'itf14';
+type TabType = 'visitenkarte' | 'link' | 'google-review' | 'wifi' | 'email' | 'kalender' | 'sms' | 'telefon' | 'whatsapp' | 'instagram' | 'tiktok' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'ean13' | 'ean8' | 'upca' | 'code128' | 'code39' | 'itf14';
 
 interface BusinessCardData {
   vorname: string;
@@ -61,6 +62,7 @@ const ROUTE_MAP: Record<string, TabType> = {
   '/google-bewertung-qr-code': 'google-review',
   '/wifi-qr-code': 'wifi',
   '/email-qr-code': 'email',
+  '/kalender-qr-code': 'kalender',
   '/sms-qr-code': 'sms',
   '/telefon-qr-code': 'telefon',
   '/whatsapp-qr-code': 'whatsapp',
@@ -1684,6 +1686,7 @@ const CAROUSEL_BENEFITS: Partial<Record<TabType, string[]>> = {
   'google-review': ['Kunden bewerten Sie direkt auf Google', 'Mehr Sterne = mehr Neukunden', 'Perfekt für Restaurants und Geschäfte'],
   'wifi': ['Gäste verbinden sich ohne Passwort-Eingabe', 'Kein umständliches Diktieren mehr', 'Ideal für Hotels, Cafés und Büros'],
   'email': ['Vorausgefüllte E-Mail öffnet sich sofort', 'Empfänger, Betreff und Text vordefiniert', 'Perfekt für Support und Kontaktanfragen'],
+  'kalender': ['Termin landet per Scan direkt im Handy-Kalender', 'Kein Abtippen von Datum und Uhrzeit', 'Perfekt für Einladungen, Events und Messen'],
   'sms': ['Vorgefertigte SMS mit einem Scan', 'Ideal für Bestellungen und Rückrufe', 'Funktioniert auf jedem Handy'],
   'telefon': ['Ein Scan startet den Anruf', 'Kein Abtippen der Nummer nötig', 'Ideal für Service und Notfallkontakte'],
   'whatsapp': ['Chatten ohne Kontakt speichern zu müssen', 'Vorausgefüllte Nachricht möglich', 'Perfekt für Kundenservice und Bestellungen'],
@@ -1965,6 +1968,43 @@ export default function App() {
   const [emailSubject, setEmailSubject] = useState('');
   const [emailBody, setEmailBody] = useState('');
 
+  // Kalender-Termin tab state
+  const [eventTitle, setEventTitle] = useState('');
+  const [eventAllDay, setEventAllDay] = useState(false);
+  const [eventStart, setEventStart] = useState('');
+  const [eventEnd, setEventEnd] = useState('');
+  const [eventEndTouched, setEventEndTouched] = useState(false);
+  const [eventLocation, setEventLocation] = useState('');
+  const [eventDescription, setEventDescription] = useState('');
+
+  // Ende-Vorbelegung: nur solange der User Ende nicht angefasst hat (Spec §2)
+  const handleEventStartChange = (value: string) => {
+    setEventStart(value);
+    if (eventEndTouched || !value) return;
+    if (eventAllDay) {
+      setEventEnd(value);
+    } else {
+      const d = new Date(value);
+      if (!isNaN(d.getTime())) {
+        d.setHours(d.getHours() + 1);
+        const pad = (n: number) => String(n).padStart(2, '0');
+        setEventEnd(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`);
+      }
+    }
+  };
+
+  // Ganztägig-Wechsel: Datumsanteil behalten; beim Abwählen Default-Zeiten 09:00/10:00 (Spec §2)
+  const handleAllDayToggle = (checked: boolean) => {
+    setEventAllDay(checked);
+    if (checked) {
+      setEventStart(prev => prev.slice(0, 10));
+      setEventEnd(prev => prev.slice(0, 10));
+    } else {
+      setEventStart(prev => (prev ? prev.slice(0, 10) + 'T09:00' : prev));
+      setEventEnd(prev => (prev ? prev.slice(0, 10) + 'T10:00' : prev));
+    }
+  };
+
   // SMS tab state
   const [smsNumber, setSmsNumber] = useState('');
   const [smsMessage, setSmsMessage] = useState('');
@@ -2053,6 +2093,15 @@ export default function App() {
         if (params.length) mailto += '?' + params.join('&');
         return mailto;
       }
+      case 'kalender':
+        return buildCalendarEvent({
+          title: eventTitle.trim(),
+          allDay: eventAllDay,
+          start: eventStart,
+          end: eventEnd,
+          location: eventLocation.trim(),
+          description: eventDescription,
+        });
       case 'sms':
         return smsNumber ? `smsto:${smsNumber}:${smsMessage}` : '';
       case 'telefon':
@@ -2362,6 +2411,78 @@ export default function App() {
             </div>
           </div>
         );
+
+      case 'kalender': {
+        const endInvalid = eventEnd !== '' && eventStart !== '' && eventEnd < eventStart;
+        return (
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-6">
+            <h2 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-red-600" />
+              {t.tabKalender}
+            </h2>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">{t.eventTitel}</label>
+              <input
+                type="text"
+                value={eventTitle}
+                onChange={(e) => setEventTitle(e.target.value)}
+                className={inputClass}
+                placeholder="Sommerfest 2026"
+              />
+            </div>
+            <label className="flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={eventAllDay}
+                onChange={(e) => handleAllDayToggle(e.target.checked)}
+                className="w-4 h-4 accent-red-600"
+              />
+              {t.eventGanztaegig}
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">{t.eventStart}</label>
+                <input
+                  type={eventAllDay ? 'date' : 'datetime-local'}
+                  value={eventStart}
+                  onChange={(e) => handleEventStartChange(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">{t.eventEnde} ({t.optionalLabel})</label>
+                <input
+                  type={eventAllDay ? 'date' : 'datetime-local'}
+                  value={eventEnd}
+                  onChange={(e) => { setEventEnd(e.target.value); setEventEndTouched(true); }}
+                  className={inputClass}
+                />
+                {endInvalid && <p className="mt-1 text-xs text-amber-600">{t.eventEndeVorStart}</p>}
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">{t.eventOrt} ({t.optionalLabel})</label>
+              <input
+                type="text"
+                value={eventLocation}
+                onChange={(e) => setEventLocation(e.target.value)}
+                className={inputClass}
+                placeholder="Musterstraße 1, Berlin"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">{t.eventBeschreibung} ({t.optionalLabel})</label>
+              <textarea
+                value={eventDescription}
+                onChange={(e) => setEventDescription(e.target.value)}
+                rows={3}
+                className={`${inputClass} resize-none`}
+                placeholder="Details zum Termin..."
+              />
+            </div>
+          </div>
+        );
+      }
 
       case 'sms':
         return (
@@ -2998,6 +3119,7 @@ export default function App() {
       case 'visitenkarte': return `visitenkarte-qr-${formData.nachname || 'code'}`;
       case 'wifi': return `wifi-qr-${wifiSsid || 'code'}`;
       case 'email': return 'email-qr-code';
+      case 'kalender': return 'kalender-qr-code';
       case 'sms': return 'sms-qr-code';
       case 'telefon': return 'telefon-qr-code';
       case 'whatsapp': return 'whatsapp-qr-code';
@@ -3058,6 +3180,7 @@ export default function App() {
     { id: 'google-review', title: t.tabGoogleReview, icon: <GoogleIcon />, description: t.descGoogleReview, qrValue: 'https://google.com/maps', category: 'qrcode' },
     { id: 'wifi', title: t.tabWifi, icon: <Wifi className="w-5 h-5 text-red-600" />, description: t.descWifi, qrValue: 'WIFI:T:WPA;S:MeinWLAN;;', category: 'qrcode' },
     { id: 'email', title: t.tabEmail, icon: <Mail className="w-5 h-5 text-red-600" />, description: t.descEmail, qrValue: 'mailto:info@example.de', category: 'qrcode' },
+    { id: 'kalender', title: t.tabKalender, icon: <Calendar className="w-5 h-5 text-red-600" />, description: t.descKalender, qrValue: 'BEGIN:VCALENDAR', category: 'qrcode' },
     { id: 'sms', title: t.tabSms, icon: <MessageSquare className="w-5 h-5 text-red-600" />, description: t.descSms, qrValue: 'smsto:+49123:Hallo', category: 'qrcode' },
     { id: 'telefon', title: t.tabTelefon, icon: <Phone className="w-5 h-5 text-red-600" />, description: t.descTelefon, qrValue: 'tel:+49123456', category: 'qrcode' },
     { id: 'whatsapp', title: t.tabWhatsapp, icon: <MessageCircle className="w-5 h-5 text-green-600" />, description: t.descWhatsapp, qrValue: 'https://wa.me/49123', category: 'qrcode' },
