@@ -22,6 +22,7 @@ export const fr: Translations = {
   tabYoutube: 'YouTube',
   tabLinkedin: 'LinkedIn',
   tabTwitter: 'X (Twitter)',
+  tabKalender: 'Événement calendrier',
 
   descVisitenkarte: 'Cr\u00e9ez des QR codes avec vos coordonn\u00e9es. Au scan, le nom, t\u00e9l\u00e9phone, e-mail et adresse sont import\u00e9s directement dans le carnet d\'adresses.',
   descLink: 'Lien vers n\'importe quel site web. Id\u00e9al pour les flyers, affiches, cartes de visite et emballages.',
@@ -37,6 +38,7 @@ export const fr: Translations = {
   descYoutube: 'Lien direct vers votre cha\u00eene YouTube par QR code.',
   descLinkedin: 'QR code professionnel vers votre profil LinkedIn. Id\u00e9al pour le networking.',
   descTwitter: 'QR code vers votre profil X/Twitter.',
+  descKalender: 'Le scan ajoute l\'événement directement au calendrier du téléphone - avec titre, lieu, date et heure.',
 
   vorname: 'Pr\u00e9nom',
   nachname: 'Nom',
@@ -128,6 +130,13 @@ export const fr: Translations = {
   waLandesvorwahl: 'Ex. +33 pour la France',
   benutzername: 'Nom d\'utilisateur',
   kanalname: 'Nom de la cha\u00eene',
+  eventTitel: 'Titre',
+  eventOrt: 'Lieu',
+  eventStart: 'D\u00e9but',
+  eventEnde: 'Fin',
+  eventGanztaegig: 'Toute la journ\u00e9e',
+  eventBeschreibung: 'Description',
+  eventEndeVorStart: 'La fin est avant le d\u00e9but et sera ignor\u00e9e.',
 
   googleTitle: 'Avis Google',
   googleDesc: 'QR code pour les avis clients sur Google',
@@ -168,7 +177,7 @@ export const fr: Translations = {
   ohneAbo: 'Sans abonnement',
   ohneRegistrierung: 'Sans inscription',
 
-  featureTypes: '14 types de QR codes',
+  featureTypes: '15 types de QR codes',
   featureFrames: '8 mod\u00e8les de cadres',
   featureFormats: 'PNG, SVG, EPS, JPEG',
   featureBrowser: '100% dans le navigateur',

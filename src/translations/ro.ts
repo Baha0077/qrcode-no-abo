@@ -9,6 +9,18 @@ export const ro: Translations = {
   faqTitle: '\u00centreb\u0103ri frecvente',
   waLandesvorwahl: 'E.g. +40 pentru Rom\u00e2nia',
 
+  // Kalender-Termin
+  tabKalender: 'Eveniment calendar',
+  descKalender: 'Scanarea adaug\u0103 evenimentul direct \u00een calendarul telefonului - cu titlu, loca\u021bie, dat\u0103 \u0219i or\u0103.',
+  eventTitel: 'Titlu',
+  eventOrt: 'Loca\u021bie',
+  eventStart: '\u00cenceput',
+  eventEnde: 'Sf\u00e2r\u0219it',
+  eventGanztaegig: 'Toat\u0103 ziua',
+  eventBeschreibung: 'Descriere',
+  eventEndeVorStart: 'Sf\u00e2r\u0219itul este \u00eenainte de \u00eenceput \u0219i va fi ignorat.',
+  featureTypes: '15 tipuri de coduri QR',
+
   // Barcode
   barcodeFilter: 'Cod de bare',
   qrcodeFilter: 'Cod QR',

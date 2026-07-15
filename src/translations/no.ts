@@ -9,6 +9,18 @@ export const no: Translations = {
   faqTitle: 'Ofte stilte sp\u00f8rsm\u00e5l',
   waLandesvorwahl: 'E.g. +47 for Norge',
 
+  // Kalender-Termin
+  tabKalender: 'Kalenderhendelse',
+  descKalender: 'Skanning legger hendelsen direkte til kalenderen på telefonen - med tittel, sted, dato og klokkeslett.',
+  eventTitel: 'Tittel',
+  eventOrt: 'Sted',
+  eventStart: 'Start',
+  eventEnde: 'Slutt',
+  eventGanztaegig: 'Heldags',
+  eventBeschreibung: 'Beskrivelse',
+  eventEndeVorStart: 'Slutt er før start og blir ignorert.',
+  featureTypes: '15 typer QR-koder',
+
   // Barcode
   barcodeFilter: 'Strekkode',
   qrcodeFilter: 'QR-kode',

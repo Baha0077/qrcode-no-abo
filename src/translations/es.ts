@@ -22,6 +22,7 @@ export const es: Translations = {
   tabYoutube: 'YouTube',
   tabLinkedin: 'LinkedIn',
   tabTwitter: 'X (Twitter)',
+  tabKalender: 'Evento de calendario',
 
   descVisitenkarte: 'Crea c\u00f3digos QR con tus datos de contacto. Al escanear, el nombre, tel\u00e9fono, correo y direcci\u00f3n se importan directamente a la agenda.',
   descLink: 'Enlaza a cualquier sitio web. Ideal para folletos, carteles, tarjetas de visita y envases.',
@@ -37,6 +38,7 @@ export const es: Translations = {
   descYoutube: 'Enlaza directamente a tu canal de YouTube por c\u00f3digo QR.',
   descLinkedin: 'C\u00f3digo QR profesional a tu perfil de LinkedIn. Ideal para networking.',
   descTwitter: 'C\u00f3digo QR a tu perfil de X/Twitter.',
+  descKalender: 'Al escanear se a\u00f1ade el evento directamente al calendario del m\u00f3vil, con t\u00edtulo, lugar, fecha y hora.',
 
   vorname: 'Nombre',
   nachname: 'Apellido',
@@ -128,6 +130,13 @@ export const es: Translations = {
   waLandesvorwahl: 'Ej. +34 para Espa\u00f1a',
   benutzername: 'Nombre de usuario',
   kanalname: 'Nombre del canal',
+  eventTitel: 'Título',
+  eventOrt: 'Lugar',
+  eventStart: 'Inicio',
+  eventEnde: 'Fin',
+  eventGanztaegig: 'Todo el día',
+  eventBeschreibung: 'Descripción',
+  eventEndeVorStart: 'El fin es anterior al inicio y será ignorado.',
 
   googleTitle: 'Rese\u00f1a Google',
   googleDesc: 'QR para rese\u00f1as de clientes en Google',
@@ -168,7 +177,7 @@ export const es: Translations = {
   ohneAbo: 'Sin suscripci\u00f3n',
   ohneRegistrierung: 'Sin registro',
 
-  featureTypes: '14 tipos de QR',
+  featureTypes: '15 tipos de QR',
   featureFrames: '8 plantillas de marco',
   featureFormats: 'PNG, SVG, EPS, JPEG',
   featureBrowser: '100% en el navegador',

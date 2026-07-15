@@ -9,6 +9,18 @@ export const sk: Translations = {
   faqTitle: '\u010casto kladen\u00e9 ot\u00e1zky',
   waLandesvorwahl: 'E.g. +421 pre Slovensko',
 
+  // Kalender-Termin
+  tabKalender: 'Udalosť v kalendári',
+  descKalender: 'Naskenovanie pridá udalosť priamo do kalendára v telefóne - s názvom, miestom, dátumom a časom.',
+  eventTitel: 'Názov',
+  eventOrt: 'Miesto',
+  eventStart: 'Začiatok',
+  eventEnde: 'Koniec',
+  eventGanztaegig: 'Celodenné',
+  eventBeschreibung: 'Popis',
+  eventEndeVorStart: 'Koniec je pred začiatkom a bude ignorovaný.',
+  featureTypes: '15 typov QR kódov',
+
   // Barcode
   barcodeFilter: 'Čiarový kód',
   qrcodeFilter: 'QR kód',

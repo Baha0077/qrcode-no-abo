@@ -9,6 +9,18 @@ export const fi: Translations = {
   faqTitle: 'Usein kysytyt kysymykset',
   waLandesvorwahl: 'E.g. +358 Suomelle',
 
+  // Kalender-Termin
+  tabKalender: 'Kalenteritapahtuma',
+  descKalender: 'Skannaus lisää tapahtuman suoraan puhelimen kalenteriin - otsikolla, paikalla, päivämäärällä ja kellonajalla.',
+  eventTitel: 'Otsikko',
+  eventOrt: 'Paikka',
+  eventStart: 'Alku',
+  eventEnde: 'Loppu',
+  eventGanztaegig: 'Koko päivä',
+  eventBeschreibung: 'Kuvaus',
+  eventEndeVorStart: 'Loppu on ennen alkua ja se jätetään huomiotta.',
+  featureTypes: '15 QR-koodityyppiä',
+
   // Barcode
   barcodeFilter: 'Viivakoodi',
   qrcodeFilter: 'QR-koodi',

@@ -9,6 +9,18 @@ export const da: Translations = {
   faqTitle: 'Ofte stillede sp\u00f8rgsm\u00e5l',
   waLandesvorwahl: 'E.g. +45 for Danmark',
 
+  // Kalender-Termin
+  tabKalender: 'Kalenderbegivenhed',
+  descKalender: 'Scanning tilføjer begivenheden direkte til telefonens kalender - med titel, sted, dato og klokkeslæt.',
+  eventTitel: 'Titel',
+  eventOrt: 'Sted',
+  eventStart: 'Start',
+  eventEnde: 'Slut',
+  eventGanztaegig: 'Heldags',
+  eventBeschreibung: 'Beskrivelse',
+  eventEndeVorStart: 'Slut ligger før start og ignoreres.',
+  featureTypes: '15 typer QR-koder',
+
   // Barcode
   barcodeFilter: 'Stregkode',
   qrcodeFilter: 'QR-kode',

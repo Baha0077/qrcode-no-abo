@@ -9,6 +9,18 @@ export const hu: Translations = {
   faqTitle: 'Gyakran ism\u00e9telt k\u00e9rd\u00e9sek',
   waLandesvorwahl: 'E.g. +36 Magyarorsz\u00e1g',
 
+  // Kalender-Termin
+  tabKalender: 'Napt\u00e1resem\u00e9ny',
+  descKalender: 'A beolvas\u00e1s k\u00f6zvetlen\u00fcl a telefon napt\u00e1r\u00e1ba adja hozz\u00e1 az esem\u00e9nyt - c\u00edmmel, helysz\u00ednnel, d\u00e1tummal \u00e9s id\u0151vel.',
+  eventTitel: 'C\u00edm',
+  eventOrt: 'Helysz\u00edn',
+  eventStart: 'Kezd\u00e9s',
+  eventEnde: 'V\u00e9ge',
+  eventGanztaegig: 'Eg\u00e9sz napos',
+  eventBeschreibung: 'Le\u00edr\u00e1s',
+  eventEndeVorStart: 'A v\u00e9ge a kezd\u00e9s el\u0151tt van, ez\u00e9rt figyelmen k\u00edv\u00fcl marad.',
+  featureTypes: '15 QR-k\u00f3d t\u00edpus',
+
   // Barcode
   barcodeFilter: 'Vonalk\u00f3d',
   qrcodeFilter: 'QR-k\u00f3d',

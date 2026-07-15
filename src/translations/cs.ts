@@ -55,6 +55,18 @@ export const cs: Translations = {
   optionalLabel: 'voliteln\u00e9', netzwerkname: 'N\u00e1zev s\u00edt\u011b (SSID)',
   waLandesvorwahl: 'Nap\u0159. +420 pro \u010cR',
 
+  // Kalender-Termin
+  tabKalender: 'Ud\u00e1lost v kalend\u00e1\u0159i',
+  descKalender: 'Naskenov\u00e1n\u00ed p\u0159id\u00e1 ud\u00e1lost p\u0159\u00edmo do kalend\u00e1\u0159e v telefonu - s n\u00e1zvem, m\u00edstem, datem a \u010dasem.',
+  eventTitel: 'N\u00e1zev',
+  eventOrt: 'M\u00edsto',
+  eventStart: 'Za\u010d\u00e1tek',
+  eventEnde: 'Konec',
+  eventGanztaegig: 'Celodenn\u00ed',
+  eventBeschreibung: 'Popis',
+  eventEndeVorStart: 'Konec je p\u0159ed za\u010d\u00e1tkem a bude ignorov\u00e1n.',
+  featureTypes: '15 typ\u016f QR k\u00f3d\u016f',
+
   // QR Size warnings
   qrZuKlein: 'QR code may be too small to scan!',
   qrMindestgroesse: 'For this amount of data, we recommend at least {size} cm print size.',

@@ -22,6 +22,7 @@ export const en: Translations = {
   tabYoutube: 'YouTube',
   tabLinkedin: 'LinkedIn',
   tabTwitter: 'X (Twitter)',
+  tabKalender: 'Calendar Event',
 
   descVisitenkarte: 'Create QR codes with your contact details. When scanned, name, phone, email and address are imported directly into the address book.',
   descLink: 'Link to any website. Ideal for flyers, posters, business cards and product packaging.',
@@ -37,6 +38,7 @@ export const en: Translations = {
   descYoutube: 'Link directly to your YouTube channel via QR code.',
   descLinkedin: 'Professional QR code to your LinkedIn profile. Ideal for networking and business cards.',
   descTwitter: 'QR code to your X/Twitter profile.',
+  descKalender: 'Scanning adds the event straight to the phone calendar — with title, location, date and time.',
 
   vorname: 'First Name',
   nachname: 'Last Name',
@@ -128,6 +130,13 @@ export const en: Translations = {
   waLandesvorwahl: 'E.g. +1 for USA',
   benutzername: 'Username',
   kanalname: 'Channel Name',
+  eventTitel: 'Title',
+  eventOrt: 'Location',
+  eventStart: 'Start',
+  eventEnde: 'End',
+  eventGanztaegig: 'All-day',
+  eventBeschreibung: 'Description',
+  eventEndeVorStart: 'End is before start and will be ignored.',
 
   googleTitle: 'Google Review',
   googleDesc: 'QR code for customer reviews on Google',
@@ -168,7 +177,7 @@ export const en: Translations = {
   ohneAbo: 'No Subscription',
   ohneRegistrierung: 'No Registration',
 
-  featureTypes: '14 QR Code Types',
+  featureTypes: '15 QR Code Types',
   featureFrames: '8 Frame Templates',
   featureFormats: 'PNG, SVG, EPS, JPEG',
   featureBrowser: '100% in Browser',

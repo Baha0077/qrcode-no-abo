@@ -9,6 +9,18 @@ export const lt: Translations = {
   faqTitle: 'Da\u017enai u\u017eduodami klausimai',
   waLandesvorwahl: 'E.g. +370 Lietuvai',
 
+  // Kalender-Termin
+  tabKalender: 'Kalendoriaus įvykis',
+  descKalender: 'Nuskaitymas prideda įvykį tiesiai į telefono kalendorių - su pavadinimu, vieta, data ir laiku.',
+  eventTitel: 'Pavadinimas',
+  eventOrt: 'Vieta',
+  eventStart: 'Pradžia',
+  eventEnde: 'Pabaiga',
+  eventGanztaegig: 'Visą dieną',
+  eventBeschreibung: 'Aprašymas',
+  eventEndeVorStart: 'Pabaiga yra prieš pradžią ir bus ignoruojama.',
+  featureTypes: '15 QR kodų tipai',
+
   // Barcode
   barcodeFilter: 'Brūkšninis kodas',
   qrcodeFilter: 'QR kodas',

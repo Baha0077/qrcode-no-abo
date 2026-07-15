@@ -9,6 +9,18 @@ export const sl: Translations = {
   faqTitle: 'Pogosto zastavljena vpra\u0161anja',
   waLandesvorwahl: 'E.g. +386 za Slovenijo',
 
+  // Kalender-Termin
+  tabKalender: 'Koledarski dogodek',
+  descKalender: 'Skeniranje doda dogodek neposredno v koledar telefona - z naslovom, lokacijo, datumom in uro.',
+  eventTitel: 'Naslov',
+  eventOrt: 'Lokacija',
+  eventStart: 'Začetek',
+  eventEnde: 'Konec',
+  eventGanztaegig: 'Ves dan',
+  eventBeschreibung: 'Opis',
+  eventEndeVorStart: 'Konec je pred začetkom in bo prezrt.',
+  featureTypes: '15 vrst QR kod',
+
   // Barcode
   barcodeFilter: 'Črtna koda',
   qrcodeFilter: 'QR koda',

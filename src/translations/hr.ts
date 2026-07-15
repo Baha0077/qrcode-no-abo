@@ -9,6 +9,18 @@ export const hr: Translations = {
   faqTitle: 'Cesta pitanja',
   waLandesvorwahl: 'E.g. +385 za Hrvatsku',
 
+  // Kalender-Termin
+  tabKalender: 'Kalendarski događaj',
+  descKalender: 'Skeniranje dodaje događaj izravno u kalendar telefona - s nazivom, mjestom, datumom i vremenom.',
+  eventTitel: 'Naslov',
+  eventOrt: 'Mjesto',
+  eventStart: 'Početak',
+  eventEnde: 'Kraj',
+  eventGanztaegig: 'Cjelodnevno',
+  eventBeschreibung: 'Opis',
+  eventEndeVorStart: 'Kraj je prije početka i bit će zanemaren.',
+  featureTypes: '15 vrsta QR kodova',
+
   // Barcode
   barcodeFilter: 'Barkod',
   qrcodeFilter: 'QR kod',

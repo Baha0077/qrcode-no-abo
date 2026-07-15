@@ -55,6 +55,7 @@ export interface Translations {
   tabYoutube: string;
   tabLinkedin: string;
   tabTwitter: string;
+  tabKalender: string;
 
   // Card descriptions
   descVisitenkarte: string;
@@ -71,6 +72,7 @@ export interface Translations {
   descYoutube: string;
   descLinkedin: string;
   descTwitter: string;
+  descKalender: string;
 
   // Form labels
   vorname: string;
@@ -170,6 +172,13 @@ export interface Translations {
   waLandesvorwahl: string;
   benutzername: string;
   kanalname: string;
+  eventTitel: string;
+  eventOrt: string;
+  eventStart: string;
+  eventEnde: string;
+  eventGanztaegig: string;
+  eventBeschreibung: string;
+  eventEndeVorStart: string;
 
   // Google Review
   googleTitle: string;

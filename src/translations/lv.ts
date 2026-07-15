@@ -9,6 +9,18 @@ export const lv: Translations = {
   faqTitle: 'Bie\u017ei uzdotie jaut\u0101jumi',
   waLandesvorwahl: 'E.g. +371 Latvijai',
 
+  // Kalender-Termin
+  tabKalender: 'Kalendāra notikums',
+  descKalender: 'Skenēšana pievieno notikumu tieši tālruņa kalendāram - ar nosaukumu, vietu, datumu un laiku.',
+  eventTitel: 'Nosaukums',
+  eventOrt: 'Vieta',
+  eventStart: 'Sākums',
+  eventEnde: 'Beigas',
+  eventGanztaegig: 'Visu dienu',
+  eventBeschreibung: 'Apraksts',
+  eventEndeVorStart: 'Beigas ir pirms sākuma un tiks ignorētas.',
+  featureTypes: '15 QR koda veidi',
+
   // Barcode
   barcodeFilter: 'Svītrkods',
   qrcodeFilter: 'QR kods',

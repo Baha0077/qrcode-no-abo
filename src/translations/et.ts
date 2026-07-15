@@ -9,6 +9,18 @@ export const et: Translations = {
   faqTitle: 'Korduma kippuvad k\u00fcsimused',
   waLandesvorwahl: 'E.g. +372 Eesti jaoks',
 
+  // Kalender-Termin
+  tabKalender: 'Kalendrisündmus',
+  descKalender: 'Skannimine lisab sündmuse otse telefoni kalendrisse - koos pealkirja, asukoha, kuupäeva ja kellaajaga.',
+  eventTitel: 'Pealkiri',
+  eventOrt: 'Asukoht',
+  eventStart: 'Algus',
+  eventEnde: 'Lõpp',
+  eventGanztaegig: 'Terve päev',
+  eventBeschreibung: 'Kirjeldus',
+  eventEndeVorStart: 'Lõpp on enne algust ja seda eiratakse.',
+  featureTypes: '15 QR-koodi tüüpi',
+
   // Barcode
   barcodeFilter: 'Vöötkood',
   qrcodeFilter: 'QR-kood',

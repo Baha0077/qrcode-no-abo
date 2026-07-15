@@ -9,6 +9,18 @@ export const sv: Translations = {
   faqTitle: 'Vanliga fr\u00e5gor',
   waLandesvorwahl: 'E.g. +46 f\u00f6r Sverige',
 
+  // Kalender-Termin
+  tabKalender: 'Kalenderh\u00e4ndelse',
+  descKalender: 'Skanning l\u00e4gger till h\u00e4ndelsen direkt i telefonens kalender - med titel, plats, datum och tid.',
+  eventTitel: 'Titel',
+  eventOrt: 'Plats',
+  eventStart: 'Start',
+  eventEnde: 'Slut',
+  eventGanztaegig: 'Heldag',
+  eventBeschreibung: 'Beskrivning',
+  eventEndeVorStart: 'Slut ligger f\u00f6re start och ignoreras.',
+  featureTypes: '15 typer av QR-koder',
+
   // Barcode
   barcodeFilter: 'Streckkod',
   qrcodeFilter: 'QR-kod',
