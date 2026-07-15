@@ -463,21 +463,37 @@ export default {
   },
 };
 
+// Whitelist fuer den Per-Typ-Zaehler — muss TabType in src/App.tsx entsprechen
+const VALID_QR_TYPES = new Set([
+  'visitenkarte', 'link', 'google-review', 'wifi', 'email', 'kalender',
+  'sms', 'telefon', 'whatsapp', 'instagram', 'tiktok', 'facebook',
+  'youtube', 'linkedin', 'twitter',
+  'ean13', 'ean8', 'upca', 'code128', 'code39', 'itf14',
+]);
+
 async function handleRequest(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' };
 
     // API endpoints first (before bot check)
 
-    // Stats API: GET /api/stats - get all stats
+    // Stats API: GET /api/stats - get all stats (inkl. Aufschluesselung pro QR-Typ)
     if (url.pathname === '/api/stats' && request.method === 'GET') {
-      const [qrCount, visitors] = await Promise.all([
+      const typeList = [...VALID_QR_TYPES];
+      const [qrCount, visitors, ...typeCounts] = await Promise.all([
         env.COUNTER.get('total'),
         env.COUNTER.get('visitors'),
+        ...typeList.map(t => env.COUNTER.get(`type:${t}`)),
       ]);
+      const types: Record<string, number> = {};
+      typeList.forEach((t, i) => {
+        const n = parseInt(typeCounts[i] || '0', 10);
+        if (n > 0) types[t] = n;
+      });
       return new Response(JSON.stringify({
         qrCodes: parseInt(qrCount || '0', 10),
         visitors: parseInt(visitors || '0', 10),
+        types,
       }), { headers });
     }
 
@@ -546,11 +562,23 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
       }
     }
 
-    // Counter API: POST /api/counter - increment QR count
+    // Counter API: POST /api/counter - increment QR count (optional: {type} for per-type stats)
     if (url.pathname === '/api/counter' && request.method === 'POST') {
       const current = parseInt(await env.COUNTER.get('total') || '0', 10);
       const next = current + 1;
       await env.COUNTER.put('total', String(next));
+      // Per-type counter: anonymous, whitelist-validated, fire-and-forget
+      try {
+        const body = await request.json() as { type?: string };
+        const type = body?.type || '';
+        if (VALID_QR_TYPES.has(type)) {
+          const typeKey = `type:${type}`;
+          const typeCount = parseInt(await env.COUNTER.get(typeKey) || '0', 10);
+          await env.COUNTER.put(typeKey, String(typeCount + 1));
+        }
+      } catch {
+        // Kein/ungueltiger Body (alte Clients) -> nur total zaehlen
+      }
       return new Response(JSON.stringify({ count: next }), { headers });
     }
 

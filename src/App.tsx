@@ -1933,7 +1933,11 @@ export default function App() {
   const incrementCounter = () => {
     setSessionCounter(prev => prev + 1);
     setGlobalCounter(prev => prev + 1);
-    fetch('/api/counter', { method: 'POST' }).catch(() => {});
+    fetch('/api/counter', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: activeTab }),
+    }).catch(() => {});
   };
 
   // Shared QR settings
