@@ -2149,6 +2149,43 @@ export default function App() {
 
   const qrValue = getQrValue();
   const hasQrValue = qrValue.length > 0;
+
+  // "Erzeugt"-Metrik: anonym, 1x pro Typ+Session, 1,5s entprellt; nur QR-Typen
+  // (Spec 2026-07-15 Conversion-Paket B1). Cleanup cancelt bei Tab-/Eingabewechsel.
+  useEffect(() => {
+    if (!hasQrValue) return;
+    if (isBarcode) return;
+    const flag = `qr_gen_${activeTab}`;
+    if (sessionStorage.getItem(flag)) return;
+    const timer = setTimeout(() => {
+      if (sessionStorage.getItem(flag)) return; // Race-Guard: anderer Effekt war schneller
+      sessionStorage.setItem(flag, '1');
+      fetch('/api/counter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: activeTab, event: 'generated' }),
+      }).catch(() => {});
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [qrValue, hasQrValue, activeTab]);
+
+  // Landing-Sofort-Generator: bewusstes Duplikat des generated-Effekts
+  // (Guard !showGenerator; teilt Flag qr_gen_link mit dem Link-Generator -> keine Doppelzaehlung)
+  useEffect(() => {
+    if (showGenerator || !linkUrl) return;
+    if (sessionStorage.getItem('qr_gen_link')) return;
+    const timer = setTimeout(() => {
+      if (sessionStorage.getItem('qr_gen_link')) return; // Race-Guard: anderer Effekt war schneller
+      sessionStorage.setItem('qr_gen_link', '1');
+      fetch('/api/counter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'link', event: 'generated' }),
+      }).catch(() => {});
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [linkUrl, showGenerator]);
+
   const isSocialTab = (SOCIAL_TABS as readonly string[]).includes(activeTab);
   const logoSrc = useLogo && customLogo
     ? customLogo
@@ -3179,12 +3216,12 @@ export default function App() {
   // ─── Feature Cards Data ──────────────────────────────────────────────────────
 
   const FEATURE_CARDS: { id: TabType; title: string; icon: React.ReactNode; description: string; qrValue?: string; category: 'qrcode' | 'barcode' }[] = [
-    { id: 'visitenkarte', title: t.tabVisitenkarte, icon: <User className="w-5 h-5 text-red-600" />, description: t.descVisitenkarte, qrValue: 'BEGIN:VCARD', category: 'qrcode' },
+    { id: 'visitenkarte', title: t.tabVisitenkarte, icon: <User className="w-5 h-5 text-red-600" />, description: t.descVisitenkarte, qrValue: 'BEGIN:VCARD\nVERSION:3.0\nN:Mustermann;Max\nFN:Max Mustermann\nTEL:+49 123 456789\nEND:VCARD', category: 'qrcode' },
     { id: 'link', title: t.tabLink, icon: <Link className="w-5 h-5 text-red-600" />, description: t.descLink, qrValue: 'https://qrcode-no-abo.de', category: 'qrcode' },
     { id: 'google-review', title: t.tabGoogleReview, icon: <GoogleIcon />, description: t.descGoogleReview, qrValue: 'https://google.com/maps', category: 'qrcode' },
     { id: 'wifi', title: t.tabWifi, icon: <Wifi className="w-5 h-5 text-red-600" />, description: t.descWifi, qrValue: 'WIFI:T:WPA;S:MeinWLAN;;', category: 'qrcode' },
     { id: 'email', title: t.tabEmail, icon: <Mail className="w-5 h-5 text-red-600" />, description: t.descEmail, qrValue: 'mailto:info@example.de', category: 'qrcode' },
-    { id: 'kalender', title: t.tabKalender, icon: <Calendar className="w-5 h-5 text-red-600" />, description: t.descKalender, qrValue: 'BEGIN:VCALENDAR', category: 'qrcode' },
+    { id: 'kalender', title: t.tabKalender, icon: <Calendar className="w-5 h-5 text-red-600" />, description: t.descKalender, qrValue: 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:Beispiel-Termin\r\nDTSTART:20260801T090000\r\nDTEND:20260801T100000\r\nEND:VEVENT\r\nEND:VCALENDAR', category: 'qrcode' },
     { id: 'sms', title: t.tabSms, icon: <MessageSquare className="w-5 h-5 text-red-600" />, description: t.descSms, qrValue: 'smsto:+49123:Hallo', category: 'qrcode' },
     { id: 'telefon', title: t.tabTelefon, icon: <Phone className="w-5 h-5 text-red-600" />, description: t.descTelefon, qrValue: 'tel:+49123456', category: 'qrcode' },
     { id: 'whatsapp', title: t.tabWhatsapp, icon: <MessageCircle className="w-5 h-5 text-green-600" />, description: t.descWhatsapp, qrValue: 'https://wa.me/49123', category: 'qrcode' },
@@ -3453,10 +3490,20 @@ export default function App() {
                   </h2>
 
                   {!hasQrValue ? (
-                    <div className="flex flex-col items-center justify-center h-64 text-gray-400">
-                      <QrCode className="w-16 h-16 mb-4 opacity-30" />
-                      <p className="text-center text-sm">{t.datenEingeben}</p>
-                    </div>
+                    FEATURE_CARDS.find(c => c.id === activeTab)?.qrValue ? (
+                      <div className="flex flex-col items-center justify-center h-64 gap-3">
+                        <span className="text-[11px] font-semibold uppercase tracking-wide bg-gray-100 text-gray-500 px-2 py-0.5 rounded">{t.demoBadge}</span>
+                        <div className="opacity-35 grayscale">
+                          <QRCodeSVG value={FEATURE_CARDS.find(c => c.id === activeTab)!.qrValue!} size={150} level="M" />
+                        </div>
+                        <p className="text-center text-sm text-gray-400">{t.datenEingeben}</p>
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-center justify-center h-64 text-gray-400">
+                        <QrCode className="w-16 h-16 mb-4 opacity-30" />
+                        <p className="text-center text-sm">{t.datenEingeben}</p>
+                      </div>
+                    )
                   ) : (
                     <div className="space-y-6">
                       <div className="flex justify-center">
@@ -3777,6 +3824,31 @@ export default function App() {
               </div>
             </div>
 
+            {/* Sofort-Generator: Link -> QR direkt auf der Landing (Spec Conversion-Paket B2) */}
+            <div className="max-w-xl mx-auto mb-8 bg-white rounded-xl border border-gray-200 shadow-sm p-5">
+              <h3 className="font-semibold text-gray-900 mb-3 text-center text-sm sm:text-base">{t.landingQuickTitle}</h3>
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                <input
+                  type="url"
+                  value={linkUrl}
+                  onChange={(e) => setLinkUrl(e.target.value)}
+                  placeholder="https://deine-website.de"
+                  className="w-full flex-1 px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none bg-white"
+                />
+                {linkUrl && (
+                  <div className="flex flex-col items-center gap-2 flex-shrink-0">
+                    <QRCodeSVG value={linkUrl} size={120} level="M" />
+                    <button
+                      onClick={() => openTab('link')}
+                      className="px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors cursor-pointer"
+                    >
+                      {t.landingQuickCta}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {FEATURE_CARDS
                 .filter(card => {
@@ -3991,12 +4063,13 @@ export default function App() {
               <h3 className="text-lg font-semibold text-gray-900">3. Cloudflare Web Analytics</h3>
               <p>Wir verwenden Cloudflare Web Analytics zur anonymen Besucherstatistik. Dieses Tool verwendet <strong>KEINE Cookies</strong> und speichert <strong>KEINE personenbezogenen Daten</strong>. Es werden lediglich aggregierte, anonyme Nutzungsstatistiken erfasst (z.B. Seitenaufrufe, Herkunftsland). Eine Zuordnung zu einzelnen Personen ist nicht möglich. Cloudflare ist unter dem <strong>EU-US Data Privacy Framework (DPF)</strong> zertifiziert. Details: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" className="text-red-600 hover:underline">Cloudflare Datenschutzerklärung</a></p>
               <h3 className="text-lg font-semibold text-gray-900">4. Anonyme Zähler</h3>
-              <p>Beim Herunterladen eines QR-Codes sowie beim erstmaligen Besuch der Seite wird jeweils ein anonymer Zähler auf unserem Server um 1 erhöht. Dabei werden <strong>keine personenbezogenen Daten</strong> gespeichert - es wird lediglich die Gesamtanzahl gespeichert. Weder IP-Adressen noch andere identifizierende Informationen werden von uns erfasst. Die technisch bedingte Übertragung der IP-Adresse an Cloudflare Workers ist durch Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse) gedeckt.</p>
+              <p>Beim Herunterladen eines QR-Codes, beim erstmaligen erfolgreichen Erzeugen eines QR-Codes (Anzeige der Vorschau, einmal je QR-Code-Typ und Sitzung) sowie beim erstmaligen Besuch der Seite wird jeweils ein anonymer Zähler auf unserem Server um 1 erhöht. Dabei werden <strong>keine personenbezogenen Daten</strong> gespeichert - es wird lediglich die Gesamtanzahl gespeichert. Weder IP-Adressen noch andere identifizierende Informationen werden von uns erfasst. Die technisch bedingte Übertragung der IP-Adresse an Cloudflare Workers ist durch Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse) gedeckt.</p>
               <h3 className="text-lg font-semibold text-gray-900">5. Lokale Browserspeicher</h3>
               <p>Ihr Browser speichert lokal (localStorage und sessionStorage) folgende Einstellungen:</p>
               <ul className="list-disc list-inside text-sm space-y-1">
                 <li>Gewählte Sprache (localStorage - bleibt bis zum Löschen)</li>
                 <li>Besuchsstatus für Zähler (sessionStorage - wird beim Schließen des Tabs gelöscht)</li>
+                <li>Erzeugt-Status je QR-Code-Typ für den anonymen Zähler (sessionStorage - wird beim Schließen des Tabs gelöscht)</li>
               </ul>
               <p>Diese Daten werden <strong>nicht</strong> an unsere Server übertragen und können jederzeit über die Browser-Einstellungen gelöscht werden. Es handelt sich dabei <strong>nicht um Cookies</strong>.</p>
               <h3 className="text-lg font-semibold text-gray-900">6. Ihre eingegebenen Daten</h3>
