@@ -19,9 +19,10 @@ git commit -m "$MSG" 2>/dev/null || echo "Nothing to commit"
 git push 2>&1 | tail -3
 
 echo "🧹 Purging Cloudflare cache..."
+# Token liegt AUSSERHALB des Repos (public!): ~/.erg-secrets.env, Recht: Zone->Cache Purge
+source "$HOME/.erg-secrets.env"
 curl -s -X POST "https://api.cloudflare.com/client/v4/zones/e607cf7687895d0b7ae20920319d54eb/purge_cache" \
-  -H "X-Auth-Email: b@erguellue.de" \
-  -H "X-Auth-Key: REMOVED-LEAKED-CF-KEY" \
+  -H "Authorization: Bearer ${CLOUDFLARE_CACHE_PURGE_TOKEN}" \
   -H "Content-Type: application/json" \
   --data '{"purge_everything":true}' | python3 -c "import sys,json; d=json.load(sys.stdin); print('✅ Cache purged!' if d['success'] else '❌ ' + str(d['errors']))"
 
