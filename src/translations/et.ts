@@ -21,6 +21,11 @@ export const et: Translations = {
   eventEndeVorStart: 'Lõpp on enne algust ja seda eiratakse.',
   featureTypes: '15 QR-koodi tüüpi',
 
+  // Quick-Start CTA
+  landingQuickTitle: 'Proovi kohe: link → QR-kood',
+  landingQuickCta: 'Kohanda ja laadi alla',
+  demoBadge: 'Näide',
+
   // Barcode
   barcodeFilter: 'Vöötkood',
   qrcodeFilter: 'QR-kood',

@@ -67,6 +67,11 @@ export const cs: Translations = {
   eventEndeVorStart: 'Konec je p\u0159ed za\u010d\u00e1tkem a bude ignorov\u00e1n.',
   featureTypes: '15 typ\u016f QR k\u00f3d\u016f',
 
+  // Quick-Start CTA
+  landingQuickTitle: 'Vyzkou\u0161ejte hned: odkaz \u2192 QR k\u00f3d',
+  landingQuickCta: 'Upravit a st\u00e1hnout',
+  demoBadge: 'P\u0159\u00edklad',
+
   // QR Size warnings
   qrZuKlein: 'QR code may be too small to scan!',
   qrMindestgroesse: 'For this amount of data, we recommend at least {size} cm print size.',

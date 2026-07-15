@@ -21,6 +21,11 @@ export const sv: Translations = {
   eventEndeVorStart: 'Slut ligger f\u00f6re start och ignoreras.',
   featureTypes: '15 typer av QR-koder',
 
+  // Quick-Start CTA
+  landingQuickTitle: 'Prova nu: länk → QR-kod',
+  landingQuickCta: 'Anpassa och ladda ner',
+  demoBadge: 'Exempel',
+
   // Barcode
   barcodeFilter: 'Streckkod',
   qrcodeFilter: 'QR-kod',

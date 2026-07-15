@@ -21,6 +21,11 @@ export const lt: Translations = {
   eventEndeVorStart: 'Pabaiga yra prieš pradžią ir bus ignoruojama.',
   featureTypes: '15 QR kodų tipai',
 
+  // Quick-Start CTA
+  landingQuickTitle: 'Išbandykite dabar: nuoroda → QR kodas',
+  landingQuickCta: 'Pritaikyti ir atsisiųsti',
+  demoBadge: 'Pavyzdys',
+
   // Barcode
   barcodeFilter: 'Brūkšninis kodas',
   qrcodeFilter: 'QR kodas',

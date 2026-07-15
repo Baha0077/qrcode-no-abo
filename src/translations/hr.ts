@@ -21,6 +21,11 @@ export const hr: Translations = {
   eventEndeVorStart: 'Kraj je prije početka i bit će zanemaren.',
   featureTypes: '15 vrsta QR kodova',
 
+  // Quick-Start CTA
+  landingQuickTitle: 'Isprobajte odmah: poveznica → QR kod',
+  landingQuickCta: 'Prilagodi i preuzmi',
+  demoBadge: 'Primjer',
+
   // Barcode
   barcodeFilter: 'Barkod',
   qrcodeFilter: 'QR kod',

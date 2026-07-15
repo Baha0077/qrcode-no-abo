@@ -21,6 +21,11 @@ export const ro: Translations = {
   eventEndeVorStart: 'Sf\u00e2r\u0219itul este \u00eenainte de \u00eenceput \u0219i va fi ignorat.',
   featureTypes: '15 tipuri de coduri QR',
 
+  // Quick-Start CTA
+  landingQuickTitle: 'Încearcă acum: link → cod QR',
+  landingQuickCta: 'Personalizează și descarcă',
+  demoBadge: 'Exemplu',
+
   // Barcode
   barcodeFilter: 'Cod de bare',
   qrcodeFilter: 'Cod QR',

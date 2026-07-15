@@ -4,6 +4,7 @@ export const pl: Translations = {
   title: 'QR Code Generator', subtitle: 'Bezp\u0142atnie. Open Source. Bez abonamentu.',
   headerDesc: 'Ta strona jest projektem open source i nie zarabia pieni\u0119dzy. Bez ciasteczek. Bez tracker\u00f3w. Wszystkie dane pozostaj\u0105 w Twojej przegl\u0105darce.',
   landingTitle: 'Co mo\u017cesz tu stworzy\u0107?', landingSubtitle: 'Wybierz typ kodu QR i zacznij od razu - za darmo i bez rejestracji.',
+  landingQuickTitle: 'Wypr\u00f3buj teraz: link \u2192 kod QR', landingQuickCta: 'Dostosuj i pobierz', demoBadge: 'Przyk\u0142ad',
   tabVisitenkarte: 'Wizyt\u00f3wka (vCard)', tabLink: 'Link / URL', tabGoogleReview: 'Opinia Google',
   tabWifi: 'WiFi', tabEmail: 'E-mail', tabSms: 'SMS', tabTelefon: 'Telefon', tabWhatsapp: 'WhatsApp',
   tabInstagram: 'Instagram', tabTiktok: 'TikTok', tabFacebook: 'Facebook', tabYoutube: 'YouTube',

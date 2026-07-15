@@ -4,6 +4,7 @@ export const nl: Translations = {
   title: 'QR Code Generator', subtitle: 'Gratis. Open Source. Zonder abonnement.',
   headerDesc: 'Deze website is een open-source project en verdient geen geld. Geen cookies. Geen trackers. Alle gegevens blijven in je browser.',
   landingTitle: 'Wat kun je hier maken?', landingSubtitle: 'Kies een QR-code type en ga direct aan de slag - gratis en zonder registratie.',
+  landingQuickTitle: 'Probeer het nu: link → QR-code', landingQuickCta: 'Aanpassen & downloaden', demoBadge: 'Voorbeeld',
   tabVisitenkarte: 'Visitekaartje (vCard)', tabLink: 'Link / URL', tabGoogleReview: 'Google Beoordeling',
   tabWifi: 'WiFi', tabEmail: 'E-mail', tabSms: 'SMS', tabTelefon: 'Telefoon', tabWhatsapp: 'WhatsApp',
   tabInstagram: 'Instagram', tabTiktok: 'TikTok', tabFacebook: 'Facebook', tabYoutube: 'YouTube',

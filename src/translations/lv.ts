@@ -21,6 +21,11 @@ export const lv: Translations = {
   eventEndeVorStart: 'Beigas ir pirms sākuma un tiks ignorētas.',
   featureTypes: '15 QR koda veidi',
 
+  // Quick-Start CTA
+  landingQuickTitle: 'Izmēģiniet tūlīt: saite → QR kods',
+  landingQuickCta: 'Pielāgot un lejupielādēt',
+  demoBadge: 'Piemērs',
+
   // Barcode
   barcodeFilter: 'Svītrkods',
   qrcodeFilter: 'QR kods',

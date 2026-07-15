@@ -21,6 +21,11 @@ export const sk: Translations = {
   eventEndeVorStart: 'Koniec je pred začiatkom a bude ignorovaný.',
   featureTypes: '15 typov QR kódov',
 
+  // Quick-Start CTA
+  landingQuickTitle: 'Vyskúšajte hneď: odkaz → QR kód',
+  landingQuickCta: 'Upraviť a stiahnuť',
+  demoBadge: 'Príklad',
+
   // Barcode
   barcodeFilter: 'Čiarový kód',
   qrcodeFilter: 'QR kód',

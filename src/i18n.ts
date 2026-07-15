@@ -39,6 +39,9 @@ export interface Translations {
   // Landing
   landingTitle: string;
   landingSubtitle: string;
+  landingQuickTitle: string;
+  landingQuickCta: string;
+  demoBadge: string;
 
   // Tabs
   tabVisitenkarte: string;

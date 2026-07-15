@@ -7,6 +7,9 @@ export const fr: Translations = {
 
   landingTitle: 'Que pouvez-vous cr\u00e9er ici ?',
   landingSubtitle: 'Choisissez un type de QR code et commencez imm\u00e9diatement - gratuit et sans inscription.',
+  landingQuickTitle: 'Essayez maintenant : lien \u2192 QR code',
+  landingQuickCta: 'Personnaliser et t\u00e9l\u00e9charger',
+  demoBadge: 'Exemple',
 
   tabVisitenkarte: 'Carte de visite (vCard)',
   tabLink: 'Lien / URL',

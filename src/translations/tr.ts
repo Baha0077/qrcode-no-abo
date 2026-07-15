@@ -4,6 +4,7 @@ export const tr: Translations = {
   title: 'QR Code Generator', subtitle: '\u00dccretsiz. A\u00e7\u0131k Kaynak. Abonelik Yok.',
   headerDesc: 'Bu web sitesi a\u00e7\u0131k kaynak bir projedir ve hi\u00e7bir gelir elde etmez. \u00c7erez yok. Takip\u00e7i yok. T\u00fcm veriler taray\u0131c\u0131n\u0131zda kal\u0131r.',
   landingTitle: 'Burada ne olu\u015fturabilirsiniz?', landingSubtitle: 'Bir QR kod t\u00fcr\u00fc se\u00e7in ve hemen ba\u015flay\u0131n - \u00fccretsiz ve kay\u0131t olmadan.',
+  landingQuickTitle: 'Hemen deneyin: link \u2192 QR kod', landingQuickCta: '\u00d6zelle\u015ftir ve indir', demoBadge: '\u00d6rnek',
   tabVisitenkarte: 'Kartvizit (vCard)', tabLink: 'Link / URL', tabGoogleReview: 'Google De\u011ferlendirme',
   tabWifi: 'WiFi', tabEmail: 'E-posta', tabSms: 'SMS', tabTelefon: 'Telefon', tabWhatsapp: 'WhatsApp',
   tabInstagram: 'Instagram', tabTiktok: 'TikTok', tabFacebook: 'Facebook', tabYoutube: 'YouTube',

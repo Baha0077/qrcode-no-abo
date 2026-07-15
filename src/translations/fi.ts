@@ -21,6 +21,11 @@ export const fi: Translations = {
   eventEndeVorStart: 'Loppu on ennen alkua ja se jätetään huomiotta.',
   featureTypes: '15 QR-koodityyppiä',
 
+  // Quick-Start CTA
+  landingQuickTitle: 'Kokeile heti: linkki → QR-koodi',
+  landingQuickCta: 'Muokkaa ja lataa',
+  demoBadge: 'Esimerkki',
+
   // Barcode
   barcodeFilter: 'Viivakoodi',
   qrcodeFilter: 'QR-koodi',

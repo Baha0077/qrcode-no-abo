@@ -21,6 +21,11 @@ export const da: Translations = {
   eventEndeVorStart: 'Slut ligger før start og ignoreres.',
   featureTypes: '15 typer QR-koder',
 
+  // Quick-Start CTA
+  landingQuickTitle: 'Prøv det nu: link → QR-kode',
+  landingQuickCta: 'Tilpas og download',
+  demoBadge: 'Eksempel',
+
   // Barcode
   barcodeFilter: 'Stregkode',
   qrcodeFilter: 'QR-kode',

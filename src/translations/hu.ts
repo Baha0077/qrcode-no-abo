@@ -21,6 +21,11 @@ export const hu: Translations = {
   eventEndeVorStart: 'A v\u00e9ge a kezd\u00e9s el\u0151tt van, ez\u00e9rt figyelmen k\u00edv\u00fcl marad.',
   featureTypes: '15 QR-k\u00f3d t\u00edpus',
 
+  // Quick-Start CTA
+  landingQuickTitle: 'Pr\u00f3b\u00e1ld ki most: link \u2192 QR-k\u00f3d',
+  landingQuickCta: 'Testreszab\u00e1s \u00e9s let\u00f6lt\u00e9s',
+  demoBadge: 'P\u00e9lda',
+
   // Barcode
   barcodeFilter: 'Vonalk\u00f3d',
   qrcodeFilter: 'QR-k\u00f3d',
