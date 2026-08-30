@@ -28,3 +28,8 @@ dist-ssr
 
 # Wrangler lokaler Dev-State (KV-Persistenz etc.)
 .wrangler/
+
+# Lokale Env-Datei (NODE_VERSION fuer wrangler dev) - Node-Version fuer
+# Build/CI kommt aus .node-version + GitHub Action, .env wird nirgends
+# im Code/Deploy gelesen
+.env
