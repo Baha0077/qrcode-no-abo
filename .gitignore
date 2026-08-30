@@ -25,3 +25,6 @@ dist-ssr
 
 # Superpowers SDD scratch (Review-Pakete/Reports - nie ins public Repo)
 .superpowers/
+
+# Wrangler lokaler Dev-State (KV-Persistenz etc.)
+.wrangler/

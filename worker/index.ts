@@ -168,6 +168,44 @@ const ROUTE_SEO: Record<string, { titleDe: string; titleEn: string; descDe: stri
   },
 };
 
+// Reihenfolge muss zu src/App.tsx ROUTE_MAP passen (15 QR-Routen + 6 Barcode-Routen)
+const QR_ROUTES = [
+  '/visitenkarten-qr-code', '/link-qr-code', '/google-bewertung-qr-code', '/wifi-qr-code',
+  '/email-qr-code', '/kalender-qr-code', '/sms-qr-code', '/telefon-qr-code',
+  '/whatsapp-qr-code', '/instagram-qr-code', '/tiktok-qr-code', '/facebook-qr-code',
+  '/youtube-qr-code', '/linkedin-qr-code', '/x-twitter-qr-code',
+];
+const BARCODE_ROUTES = [
+  '/ean-13-barcode-generator', '/ean-8-barcode-generator', '/upc-a-barcode-generator',
+  '/code-128-barcode-generator', '/code-39-barcode-generator', '/itf-14-barcode-generator',
+];
+
+// Echte <a href>-Links zwischen allen Bot-gerenderten Seiten, damit Crawler die
+// Unterseiten ueber Linkstruktur finden (nicht nur ueber die Sitemap).
+function getNavLinksHtml(excludePath: string, lang: string): string {
+  const isEn = lang === 'en';
+  const linkFor = (path: string) => {
+    const seo = ROUTE_SEO[path];
+    if (!seo) return '';
+    const label = isEn ? seo.titleEn : seo.titleDe;
+    return `<li><a href="${escapeHtml(path)}">${escapeHtml(label)}</a></li>`;
+  };
+  const qrLinks = QR_ROUTES.filter(p => p !== excludePath).map(linkFor).join('\n      ');
+  const barcodeLinks = BARCODE_ROUTES.filter(p => p !== excludePath).map(linkFor).join('\n      ');
+  const qrHeading = isEn ? 'All QR Code Types' : 'Alle QR-Code-Typen';
+  const barcodeHeading = isEn ? 'All Barcode Types' : 'Alle Barcode-Typen';
+
+  return `    <h2>${qrHeading}</h2>
+    <ul class="linklist">
+      ${qrLinks}
+    </ul>
+
+    <h2>${barcodeHeading}</h2>
+    <ul class="linklist">
+      ${barcodeLinks}
+    </ul>`;
+}
+
 function detectLanguage(request: Request): string {
   const acceptLang = request.headers.get('accept-language') || '';
   const supported = SUPPORTED_LANGS as readonly string[];
@@ -264,6 +302,8 @@ function getPrerenderedHTML(lang: string): string {
     section p{color:#444}
     ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem 0}
     ul li{background:#e8f0fe;padding:.4rem .8rem;border-radius:20px;font-size:.9rem;color:#1a1a2e}
+    ul.linklist li{background:none;padding:0;border-radius:0}
+    ul.linklist a{color:#1a1a2e;text-decoration:underline;font-size:.9rem}
     footer{background:#1a1a2e;color:#ccc;text-align:center;padding:2rem 1rem;margin-top:3rem;font-size:.85rem}
     footer p{margin:.25rem 0}
     footer a{color:#7ec8e3;text-decoration:none}
@@ -299,6 +339,8 @@ ${featuresHtml}
       <li>VCF Export f\u00fcr Outlook</li>
       <li>Google Bewertung QR-Codes f\u00fcr Restaurants und Gesch\u00e4fte</li>
     </ul>
+
+${getNavLinksHtml('/', lang)}
   </main>
 
   <section style="max-width:900px;margin:0 auto 2rem;padding:0 1rem">
@@ -332,6 +374,23 @@ function getRoutePrerenderedHTML(path: string, lang: string): string {
   const hreflangTags = getHreflangTags(path);
   const canonicalUrl = `https://qrcode-no-abo.de${path}`;
   const homeLabel = isEn ? 'Home' : 'Startseite';
+  const faqTitle = isEn ? 'Frequently Asked Questions' : 'Häufige Fragen';
+  const isBarcodeRoute = BARCODE_ROUTES.includes(path);
+  const codeWordEn = isBarcodeRoute ? 'barcode' : 'QR code';
+  const codeWordDe = isBarcodeRoute ? 'Barcode' : 'QR-Code';
+  const routeFaqs = isEn
+    ? [
+        { q: `Is the ${title} really free?`, a: 'Yes. qrcode-no-abo.de is a free open-source project with no subscription, no registration and no hidden costs — the code is generated directly in your browser.' },
+        { q: `Does the ${codeWordEn} expire?`, a: `No. Unlike paid 'dynamic' ${codeWordEn} services, codes created here don't expire, because they aren't redirected through a third-party server — they keep working as long as the target (link, number, text) stays valid.` },
+      ]
+    : [
+        { q: `Ist der ${title} wirklich kostenlos?`, a: 'Ja. qrcode-no-abo.de ist ein kostenloses Open-Source-Projekt ohne Abo, ohne Registrierung und ohne versteckte Kosten — der Code wird direkt im Browser erzeugt.' },
+        { q: `Läuft der ${codeWordDe} irgendwann ab?`, a: `Nein. Anders als bei kostenpflichtigen „dynamischen“ ${codeWordDe}-Diensten laufen hier erzeugte Codes nicht ab, weil sie nicht über einen fremden Server umgeleitet werden — sie funktionieren, solange das Ziel (Link, Nummer, Text) gültig ist.` },
+      ];
+  const routeFaqsHtml = routeFaqs.map(f => `    <h3>${escapeHtml(f.q)}</h3>\n    <p>${escapeHtml(f.a)}</p>`).join('\n\n');
+  const routeFaqJsonLd = routeFaqs.map(f =>
+    `{"@type": "Question", "name": ${JSON.stringify(f.q)}, "acceptedAnswer": {"@type": "Answer", "text": ${JSON.stringify(f.a)}}}`
+  ).join(',\n          ');
 
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -385,6 +444,12 @@ function getRoutePrerenderedHTML(path: string, lang: string): string {
             "item": "${canonicalUrl}"
           }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          ${routeFaqJsonLd}
+        ]
       }
     ]
   }
@@ -398,6 +463,10 @@ function getRoutePrerenderedHTML(path: string, lang: string): string {
     header p{opacity:.85;max-width:600px;margin:.25rem auto}
     main{max-width:900px;margin:2rem auto;padding:0 1rem}
     main h2{font-size:1.5rem;margin:2rem 0 1rem;color:#1a1a2e}
+    main h3{font-size:1.1rem;margin:1rem 0 .25rem;color:#16213e}
+    main p{color:#444}
+    ul.linklist{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1rem;padding:.5rem 0}
+    ul.linklist a{color:#1a1a2e;text-decoration:underline;font-size:.9rem}
     nav.breadcrumb{max-width:900px;margin:1rem auto 0;padding:0 1rem;font-size:.9rem}
     nav.breadcrumb a{color:#7ec8e3;text-decoration:none}
     nav.breadcrumb span{color:#666}
@@ -421,6 +490,11 @@ function getRoutePrerenderedHTML(path: string, lang: string): string {
   <main>
     <h2>${escapeHtml(title)}</h2>
     <p>${escapeHtml(desc)}</p>
+
+    <h2>${faqTitle}</h2>
+${routeFaqsHtml}
+
+${getNavLinksHtml(path, lang)}
   </main>
 
   <footer>
