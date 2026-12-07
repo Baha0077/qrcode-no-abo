@@ -35,6 +35,11 @@ export function useSprachwahl() {
   useEffect(() => {
     const en = istEnglischerPfad(pathname);
     if (en && !warEnglisch.current) setLangState('en');
+    // Zurück von /en auf eine deutsche Adresse: gespeicherte Nicht-Englisch-Sprache bzw. Deutsch (wie ein frischer Aufruf)
+    if (!en && warEnglisch.current) {
+      const saved = localStorage.getItem('qr_lang');
+      setLangState(saved && saved !== 'en' && istSprache(saved) ? saved : 'de');
+    }
     warEnglisch.current = en;
   }, [pathname]);
 

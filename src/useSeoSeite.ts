@@ -33,16 +33,17 @@ export function seoSprache(pfad: string, lang: string): Sprache | undefined {
 }
 
 // Liefert die SEO-Seite zur Adresse; solange die Texte laden: seite undefined, erwartet true
-// (kein falscher oder anderssprachiger Text in der Zwischenzeit).
-export function useSeoSeite(pfad: string, lang: string): { seite: SeoSeite | undefined; erwartet: boolean; texte: Texte | undefined } {
+// (kein falscher oder anderssprachiger Text in der Zwischenzeit); fehler = Nachladen fehlgeschlagen (Hinweis zeigen).
+export function useSeoSeite(pfad: string, lang: string): { seite: SeoSeite | undefined; erwartet: boolean; texte: Texte | undefined; fehler: boolean } {
   const [, neuZeichnen] = useState(0);
+  const [fehlerSprache, setFehlerSprache] = useState<Sprache | null>(null);
   const sprache = seoSprache(pfad, lang);
   useEffect(() => {
     if (!sprache || geladen[sprache]) return;
     let aktiv = true;
-    lade(sprache).then(() => { if (aktiv) neuZeichnen(n => n + 1); }).catch(() => { /* kein Fachtext, Oberfläche bleibt nutzbar */ });
+    lade(sprache).then(() => { if (aktiv) neuZeichnen(n => n + 1); }).catch(() => { if (aktiv) setFehlerSprache(sprache); }); // sichtbarer Hinweis statt stillem Leerlauf
     return () => { aktiv = false; };
   }, [sprache]);
   const seite = sprache ? geladen[sprache]?.[pfad] : undefined;
-  return { seite, erwartet: !!sprache && !seite && !geladen[sprache], texte: sprache ? geladen[sprache] : undefined };
+  return { seite, erwartet: !!sprache && !seite && !geladen[sprache], texte: sprache ? geladen[sprache] : undefined, fehler: !!sprache && !geladen[sprache] && fehlerSprache === sprache };
 }

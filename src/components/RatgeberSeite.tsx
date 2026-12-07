@@ -5,6 +5,7 @@ import { RATGEBER_PFADE } from '../seo/sprachpfade';
 import { useSeoSeite } from '../useSeoSeite';
 import type { SeoSeite } from '../seo/typen';
 import SeoInhalt from './SeoInhalt';
+import LadeFehlerHinweis from './LadeFehlerHinweis';
 
 export const istRatgeberPfad = (pfad: string): boolean => RATGEBER_PFADE.includes(pfad);
 
@@ -28,13 +29,14 @@ function LinkListe({ titel, pfade, texte }: { titel: string; pfade: string[]; te
 
 // Schlanke Seite für Ratgeber-Texte ohne Generator (Kopf wie die App, Fachtext aus den SEO-Daten, Links aus `verwandt`).
 export default function RatgeberSeite({ pfad }: { pfad: string }) {
-  const { seite, texte } = useSeoSeite(pfad, 'de');
+  const { seite, texte, fehler } = useSeoSeite(pfad, 'de');
 
   useEffect(() => {
     document.documentElement.lang = 'de';
     if (seite) document.title = `${seite.titel} | qrcode-no-abo.de`;
   }, [seite]);
 
+  if (fehler) return <LadeFehlerHinweis />;
   if (!seite || !texte) return null;
   const generatoren = (seite.verwandt ?? []).filter(p => texte[p]);
   const andere = RATGEBER_PFADE.filter(p => p !== pfad && texte[p]);

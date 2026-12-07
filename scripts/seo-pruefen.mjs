@@ -22,12 +22,12 @@ const { SEO_SEITEN, SEO_SEITEN_EN, DE_ZU_EN, EN_ZU_DE, RATGEBER_PFADE, QR_ROUTES
   await import('data:text/javascript;base64,' + Buffer.from(gebaut.outputFiles[0].text).toString('base64'));
 const fehler = [];
 
-// ── Routen: Worker ↔ App.tsx ROUTE_MAP ──
+// ── Routen: Worker ↔ tabs.ts ROUTE_MAP ──
 const generatorRouten = [...QR_ROUTES, ...BARCODE_ROUTES];
-const appBlock = lies('src/App.tsx').split('const ROUTE_MAP')[1].split('};')[0];
+const appBlock = lies('src/tabs.ts').split('const ROUTE_MAP')[1].split('};')[0];
 const appRouten = pfade(appBlock);
-for (const r of appRouten) if (!ALLE_ROUTEN.includes(r)) fehler.push(`Generator-Route ${r} (App.tsx ROUTE_MAP) hat keine Worker-Route (worker/routen.ts)`);
-for (const r of generatorRouten) if (!appRouten.includes(r)) fehler.push(`Route ${r} fehlt in App.tsx ROUTE_MAP`);
+for (const r of appRouten) if (!ALLE_ROUTEN.includes(r)) fehler.push(`Generator-Route ${r} (tabs.ts ROUTE_MAP) hat keine Worker-Route (worker/routen.ts)`);
+for (const r of generatorRouten) if (!appRouten.includes(r)) fehler.push(`Route ${r} fehlt in tabs.ts ROUTE_MAP`);
 for (const r of RATGEBER_ROUTES) if (appRouten.includes(r)) fehler.push(`Ratgeber ${r} darf nicht in ROUTE_MAP stehen (eigene Komponente)`);
 
 // ── Pflichtfelder je Seite ──

@@ -14,6 +14,12 @@ export function parseGrad(text: string, grenze: number): number | null {
   return Math.abs(n) <= grenze ? n : null;
 }
 
+// Für den QR-Inhalt: höchstens 6 Nachkommastellen, nachlaufende Nullen weg, nie Exponential-Schreibweise (1e-7 → "0")
+export function formatGrad(n: number): string {
+  const s = n.toFixed(6).replace(/\.?0+$/, '');
+  return s === '-0' || s === '' ? '0' : s;
+}
+
 export function useStandort() {
   const [lat, setLat] = useState('');
   const [lng, setLng] = useState('');
@@ -23,7 +29,7 @@ export function useStandort() {
 
   const latN = parseGrad(lat, 90);
   const lngN = parseGrad(lng, 180);
-  const koordinaten = latN !== null && lngN !== null ? `${latN},${lngN}` : '';
+  const koordinaten = latN !== null && lngN !== null ? `${formatGrad(latN)},${formatGrad(lngN)}` : '';
   const qrValue = !koordinaten ? ''
     : format === 'maps' ? `https://www.google.com/maps/search/?api=1&query=${koordinaten}`
     : `geo:${koordinaten}`;
