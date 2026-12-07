@@ -5,7 +5,7 @@ import { DE_ZU_EN, EN_ZU_DE, istEnglischerPfad } from './seo/sprachpfade';
 
 const istSprache = (c: string): c is LangCode => LANGUAGES.some(l => l.code === c);
 
-function anfangsSprache(): LangCode {
+export function anfangsSprache(): LangCode {
   // Englische Adresse → Englisch (unabhängig von gespeicherter/erkannter Sprache)
   if (istEnglischerPfad(window.location.pathname)) return 'en';
   const saved = localStorage.getItem('qr_lang');

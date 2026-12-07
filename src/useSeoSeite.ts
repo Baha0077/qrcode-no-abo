@@ -23,6 +23,12 @@ function lade(sprache: Sprache): Promise<Texte> {
     .finally(() => { delete laufend[sprache]; }));
 }
 
+// Vorab laden (main.tsx, vor dem ersten Rendern): Ergebnis egal, Fehler zeigt später der Hook an.
+export function vorladen(pfad: string, lang: string): Promise<unknown> {
+  const sprache = seoSprache(pfad, lang);
+  return sprache ? lade(sprache).catch(() => undefined) : Promise.resolve();
+}
+
 // Welche Textsprache gilt für diese Adresse in dieser UI-Sprache? Deutsch nur auf deutschen,
 // Englisch nur auf englischen Pfaden; sonst keine (App zeigt dann die normale Oberfläche).
 export function seoSprache(pfad: string, lang: string): Sprache | undefined {
