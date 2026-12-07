@@ -15,7 +15,7 @@ export interface SeoFaq {
 
 export interface SeoSeite {
   pfad: string;                  // '/' oder z. B. '/ean-13-barcode-generator'
-  kategorie: 'start' | 'qr' | 'barcode';
+  kategorie: 'start' | 'qr' | 'barcode' | 'ratgeber';   // ratgeber = reine Textseite ohne Generator
   titel: string;                 // <title>, max. ~60 Zeichen, ohne Suffix " | qrcode-no-abo.de"
   beschreibung: string;          // meta description, 140–160 Zeichen
   h1: string;
@@ -24,4 +24,6 @@ export interface SeoSeite {
   abschnitte: SeoAbschnitt[];    // eigener Fachtext je Seite
   faq: SeoFaq[];                 // 4–6 seitenspezifische Fragen
   zuletztGeaendert: string;      // ISO-Datum YYYY-MM-DD, wird in die Sitemap übernommen
+  sprache?: 'de' | 'en';         // fehlt = 'de'
+  gegenstueck?: string;          // Pfad derselben Seite in der anderen Sprache (für hreflang), siehe sprachpfade.ts
 }
