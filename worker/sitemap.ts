@@ -1,4 +1,5 @@
-import { ALLE_SEITEN, gegenstueckVon } from '../src/seo/alle';
+import { ALLE_SEITEN } from '../src/seo/alle';
+import { gegenstueckVon } from '../src/seo/sprachpfade';
 import { ALLE_ROUTEN, EN_ROUTEN } from './routen';
 
 const BASIS = 'https://qrcode-no-abo.de';

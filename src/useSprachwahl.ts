@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { LANGUAGES, type LangCode } from './i18n';
-import { DE_ZU_EN, EN_ZU_DE } from './seo/sprachpfade';
-import { istEnglischerPfad } from './seo/alle';
+import { DE_ZU_EN, EN_ZU_DE, istEnglischerPfad } from './seo/sprachpfade';
 
 const istSprache = (c: string): c is LangCode => LANGUAGES.some(l => l.code === c);
 

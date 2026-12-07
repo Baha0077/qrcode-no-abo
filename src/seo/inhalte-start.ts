@@ -3,6 +3,7 @@ import type { SeoSeite } from './typen';
 export const SEO_START: Record<string, SeoSeite> = {
   '/': {
     pfad: '/',
+    keywords: 'qr code generator, barcode generator, ean-13, ean-8, upc-a, code 128, code 39, itf-14, prüfziffer berechnen, kostenlos, ohne abo, visitenkarte, wifi, vcard',
     kategorie: 'start',
     titel: 'QR-Code & Barcode Generator kostenlos, ohne Abo',
     beschreibung: 'QR-Codes und Barcodes kostenlos erstellen: ohne Registrierung, ohne Abo, ohne Ablaufdatum. Export als PNG, SVG, EPS und JPEG, alles im Browser.',

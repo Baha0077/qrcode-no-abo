@@ -12,13 +12,13 @@ const gebaut = await build({
   stdin: {
     contents: `export { SEO_SEITEN } from './src/seo/inhalte';
 export { SEO_SEITEN_EN } from './src/seo/en';
-export { DE_ZU_EN, EN_ZU_DE } from './src/seo/sprachpfade';
+export { DE_ZU_EN, EN_ZU_DE, RATGEBER_PFADE } from './src/seo/sprachpfade';
 export { QR_ROUTES, BARCODE_ROUTES, RATGEBER_ROUTES, ALLE_ROUTEN, EN_ROUTEN } from './worker/routen';`,
     resolveDir: wurzel,
   },
   bundle: true, write: false, format: 'esm', platform: 'node',
 });
-const { SEO_SEITEN, SEO_SEITEN_EN, DE_ZU_EN, EN_ZU_DE, QR_ROUTES, BARCODE_ROUTES, RATGEBER_ROUTES, ALLE_ROUTEN, EN_ROUTEN } =
+const { SEO_SEITEN, SEO_SEITEN_EN, DE_ZU_EN, EN_ZU_DE, RATGEBER_PFADE, QR_ROUTES, BARCODE_ROUTES, RATGEBER_ROUTES, ALLE_ROUTEN, EN_ROUTEN } =
   await import('data:text/javascript;base64,' + Buffer.from(gebaut.outputFiles[0].text).toString('base64'));
 const fehler = [];
 
@@ -41,6 +41,8 @@ function pruefeSeite(p, e, sprache) {
   if ((e.titel || '').length > 60) fehler.push(`${p}: Titel > 60 Zeichen (${e.titel.length})`);
   const b = (e.beschreibung || '').length;
   if (sprache === 'en' && (b < 140 || b > 160)) fehler.push(`${p}: Beschreibung ${b} Zeichen (erwartet 140–160)`);
+  if (typeof e.keywords !== 'string' || !e.keywords.trim()) fehler.push(`${p}: Feld keywords fehlt`);
+  if ('gegenstueck' in e) fehler.push(`${p}: Feld gegenstueck ist abgeschafft (Gegenstück nur aus sprachpfade.ts)`);
   if ((e.sprache ?? 'de') !== sprache) fehler.push(`${p}: Feld sprache ist '${e.sprache}', erwartet '${sprache}'`);
 }
 for (const p of ['/', ...ALLE_ROUTEN]) {
@@ -49,7 +51,13 @@ for (const p of ['/', ...ALLE_ROUTEN]) {
   pruefeSeite(p, e, 'de');
 }
 for (const p of Object.keys(SEO_SEITEN)) if (p !== '/' && !ALLE_ROUTEN.includes(p)) fehler.push(`SEO_SEITEN hat Pfad ohne Worker-Route: ${p}`);
-for (const p of RATGEBER_ROUTES) if (SEO_SEITEN[p]?.gegenstueck) fehler.push(`${p}: Ratgeber hat bewusst kein Gegenstück`);
+if (JSON.stringify([...RATGEBER_PFADE].sort()) !== JSON.stringify([...RATGEBER_ROUTES].sort()))
+  fehler.push(`RATGEBER_PFADE (sprachpfade.ts) weicht von den Ratgeber-Daten ab: ${RATGEBER_PFADE} <> ${RATGEBER_ROUTES}`);
+for (const p of RATGEBER_ROUTES) if (DE_ZU_EN[p]) fehler.push(`${p}: Ratgeber hat bewusst kein Gegenstück`);
+for (const [p, e] of Object.entries(SEO_SEITEN)) {
+  if (e.kategorie !== 'ratgeber' && e.verwandt) fehler.push(`${p}: verwandt nur bei Ratgebern`);
+  for (const v of e.verwandt ?? []) if (!SEO_SEITEN[v] || SEO_SEITEN[v].kategorie === 'ratgeber') fehler.push(`${p}: verwandt ${v} ist keine Generator-Seite`);
+}
 
 for (const [p, e] of Object.entries(SEO_SEITEN_EN)) {
   pruefeSeite(p, e, 'en');
@@ -57,22 +65,12 @@ for (const [p, e] of Object.entries(SEO_SEITEN_EN)) {
 }
 for (const p of EN_ROUTEN) if (!SEO_SEITEN_EN[p]) fehler.push(`SEO_SEITEN_EN-Eintrag fehlt: ${p}`);
 
-// ── Gegenstücke: beide Richtungen, eine Quelle (sprachpfade.ts) ──
-for (const [p, e] of Object.entries(SEO_SEITEN_EN)) {
-  const g = e.gegenstueck;
-  if (!g) { fehler.push(`${p}: gegenstueck fehlt`); continue; }
-  if (!SEO_SEITEN[g]) { fehler.push(`${p}: gegenstueck ${g} existiert nicht`); continue; }
-  if (DE_ZU_EN[g] !== p) fehler.push(`${p}: ${g} zeigt nicht zurück (sprachpfade.ts: ${DE_ZU_EN[g]})`);
-  if (EN_ZU_DE[p] !== g) fehler.push(`${p}: gegenstueck ${g} weicht von sprachpfade.ts ab (${EN_ZU_DE[p]})`);
-}
-// Deutsche Seiten tragen das Feld gegenstueck nur teilweise; wo es steht, muss es zu sprachpfade.ts passen
-for (const [p, e] of Object.entries(SEO_SEITEN)) {
-  if (e.gegenstueck && DE_ZU_EN[p] !== e.gegenstueck) fehler.push(`${p}: gegenstueck ${e.gegenstueck} weicht von sprachpfade.ts ab (${DE_ZU_EN[p]})`);
-}
+// ── Gegenstücke: nur aus sprachpfade.ts, beide Seiten brauchen Daten ──
 for (const [de, en] of Object.entries(DE_ZU_EN)) {
   if (!SEO_SEITEN[de]) fehler.push(`DE_ZU_EN: deutsche Seite fehlt: ${de}`);
   if (!SEO_SEITEN_EN[en]) fehler.push(`DE_ZU_EN: englische Seite fehlt: ${en}`);
 }
+for (const p of Object.keys(SEO_SEITEN_EN)) if (!EN_ZU_DE[p]) fehler.push(`${p}: englische Seite ohne Eintrag in DE_ZU_EN`);
 
 if (fehler.length) { console.error('SEO-Prüfung FEHLER:\n- ' + fehler.join('\n- ')); process.exit(1); }
 console.log(`SEO-Prüfung ok: ${Object.keys(SEO_SEITEN).length} deutsche + ${Object.keys(SEO_SEITEN_EN).length} englische Seiten, ${generatorRouten.length} Generator-Routen, ${RATGEBER_ROUTES.length} Ratgeber`);

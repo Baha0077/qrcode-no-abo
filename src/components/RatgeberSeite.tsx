@@ -1,20 +1,14 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { QrCode } from 'lucide-react';
-import { SEO_SEITEN } from '../seo/inhalte';
+import { RATGEBER_PFADE } from '../seo/sprachpfade';
+import { useSeoSeite } from '../useSeoSeite';
+import type { SeoSeite } from '../seo/typen';
 import SeoInhalt from './SeoInhalt';
 
-// Passende Generatoren je Ratgeber (nur Pfade; Linktexte kommen aus den SEO-Daten, unbekannte Pfade werden übersprungen)
-const PASSENDE_GENERATOREN: Record<string, string[]> = {
-  '/qr-code-ohne-abo': ['/link-qr-code', '/wifi-qr-code', '/visitenkarten-qr-code'],
-  '/statischer-vs-dynamischer-qr-code': ['/link-qr-code', '/pdf-qr-code', '/visitenkarten-qr-code'],
-  '/qr-code-groesse-drucken': ['/link-qr-code', '/wifi-qr-code', '/speisekarte-qr-code'],
-  '/ean-nummer-beantragen': ['/ean-13-barcode-generator', '/ean-8-barcode-generator', '/upc-a-barcode-generator'],
-};
+export const istRatgeberPfad = (pfad: string): boolean => RATGEBER_PFADE.includes(pfad);
 
-export const istRatgeberPfad = (pfad: string): boolean => SEO_SEITEN[pfad]?.kategorie === 'ratgeber';
-
-function LinkListe({ titel, pfade }: { titel: string; pfade: string[] }) {
+function LinkListe({ titel, pfade, texte }: { titel: string; pfade: string[]; texte: Record<string, SeoSeite> }) {
   if (pfade.length === 0) return null;
   return (
     <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
@@ -23,7 +17,7 @@ function LinkListe({ titel, pfade }: { titel: string; pfade: string[] }) {
         {pfade.map(p => (
           <li key={p}>
             <Link to={p} className="text-red-600 hover:text-red-700 hover:underline font-medium">
-              {SEO_SEITEN[p].h1}
+              {texte[p].h1}
             </Link>
           </li>
         ))}
@@ -32,18 +26,18 @@ function LinkListe({ titel, pfade }: { titel: string; pfade: string[] }) {
   );
 }
 
-// Schlanke Seite für Ratgeber-Texte ohne Generator (Kopf wie die App, Fachtext aus src/seo/inhalte-neu.ts).
+// Schlanke Seite für Ratgeber-Texte ohne Generator (Kopf wie die App, Fachtext aus den SEO-Daten, Links aus `verwandt`).
 export default function RatgeberSeite({ pfad }: { pfad: string }) {
-  const seite = SEO_SEITEN[pfad];
+  const { seite, texte } = useSeoSeite(pfad, 'de');
 
   useEffect(() => {
     document.documentElement.lang = 'de';
     if (seite) document.title = `${seite.titel} | qrcode-no-abo.de`;
   }, [seite]);
 
-  if (!seite) return null;
-  const generatoren = (PASSENDE_GENERATOREN[pfad] ?? []).filter(p => SEO_SEITEN[p]);
-  const andere = Object.values(SEO_SEITEN).filter(s => s.kategorie === 'ratgeber' && s.pfad !== pfad).map(s => s.pfad);
+  if (!seite || !texte) return null;
+  const generatoren = (seite.verwandt ?? []).filter(p => texte[p]);
+  const andere = RATGEBER_PFADE.filter(p => p !== pfad && texte[p]);
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -57,10 +51,10 @@ export default function RatgeberSeite({ pfad }: { pfad: string }) {
         </div>
       </header>
       <main className="flex-1 w-full">
-        <SeoInhalt pfad={pfad} lang="de" />
+        <SeoInhalt seite={seite} />
         <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-10 space-y-6">
-          <LinkListe titel="Passende Generatoren" pfade={generatoren} />
-          <LinkListe titel="Weitere Ratgeber" pfade={andere} />
+          <LinkListe titel="Passende Generatoren" pfade={generatoren} texte={texte} />
+          <LinkListe titel="Weitere Ratgeber" pfade={andere} texte={texte} />
           <Link
             to="/"
             className="inline-block px-5 py-2.5 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors"

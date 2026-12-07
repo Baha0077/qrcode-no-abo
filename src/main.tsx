@@ -5,7 +5,7 @@ import './index.css'
 import App, { ROUTE_MAP } from './App.tsx'
 import NichtGefunden from './components/NichtGefunden'
 import RatgeberSeite, { istRatgeberPfad } from './components/RatgeberSeite'
-import { dePfadVon } from './seo/alle'
+import { dePfadVon } from './seo/sprachpfade'
 
 // Bekannte Pfade (Startseite + Generator-Routen, auch die englischen unter /en) → App,
 // Ratgeber-Texte → RatgeberSeite, alles andere → 404-Anzeige

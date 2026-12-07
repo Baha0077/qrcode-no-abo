@@ -1,6 +1,5 @@
 import { ALLE_SEITEN } from '../src/seo/alle';
 import { getNavLinksHtml, hreflangHtml, inhaltHtml, jsonLdBloecke, LANG_BLOCK_STYLE, spracheVon } from './inhalt-html';
-import { KEYWORDS, START_KEYWORDS } from './routen';
 import { kanonUrl } from './sitemap';
 
 const SUFFIX = ' | qrcode-no-abo.de';
@@ -30,7 +29,7 @@ export async function renderSeite(request: Request, env: AssetsEnv, pfad: string
   if (!s) return new Response(`SEO-Eintrag fehlt für ${pfad}`, { status: 500 });
   const index = await holeIndex(request, env);
   const url = kanonUrl(pfad);
-  const keywords = pfad === '/' ? START_KEYWORDS : s.sprache === 'en' ? undefined : KEYWORDS[pfad];
+  const keywords = s.keywords;
   const kopf = hreflangHtml(s) + jsonLdBloecke(s).map(jsonLdTag).join('');
   const sprache = spracheVon(s);
 
@@ -45,7 +44,7 @@ export async function renderSeite(request: Request, env: AssetsEnv, pfad: string
     .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', url); } })
     .on('head', { element(e) { e.append(kopf, { html: true }); } })
     .on('div#root', { element(e) { e.setInnerContent(inhaltHtml(s), { html: true }); } });
-  // html lang + og:locale je Sprache; ohne eigene Keywords (englische Seiten) entfällt das deutsche Keywords-Tag
+  // html lang + og:locale je Sprache; ohne Feld keywords entfällt das (deutsche) Keywords-Tag aus index.html
   rw = rw.on('html', { element(e) { e.setAttribute('lang', sprache); } })
     .on('head', { element(e) { e.append(`<meta property="og:locale" content="${sprache === 'en' ? 'en_US' : 'de_DE'}" />`, { html: true }); } });
   rw = keywords

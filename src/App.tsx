@@ -18,7 +18,8 @@ import { useStandort, StandortFormular } from './components/StandortGenerator';
 import { useGirocode, GirocodeFormular } from './components/GirocodeGenerator';
 import SeoInhalt from './components/SeoInhalt';
 import { useSprachwahl } from './useSprachwahl';
-import { dePfadVon, seoSeiteFuer } from './seo/alle';
+import { dePfadVon } from './seo/sprachpfade';
+import { useSeoSeite } from './useSeoSeite';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -1877,6 +1878,8 @@ export default function App() {
 
   const navigate = useNavigate();
   const location = useLocation();
+  // SEO-Texte (H1, Fachtext, Titel) je Sprache nachgeladen; bis dahin keine Ersatztexte (erwartet = lädt noch)
+  const { seite: seoSeite, erwartet: seoLaedt } = useSeoSeite(location.pathname, lang);
 
   const [activeTab, setActiveTab] = useState<TabType>(() => {
     const path = dePfadVon(window.location.pathname);
@@ -3310,7 +3313,7 @@ export default function App() {
 
   // ─── Dynamic Page Title ──────────────────────────────────────────────────
   useEffect(() => {
-    const seoSeite = seoSeiteFuer(location.pathname, lang);
+    if (seoLaedt) return; // Titel folgt, sobald die Texte da sind
     if (seoSeite) {
       document.title = `${seoSeite.titel} | qrcode-no-abo.de`;
     } else if (!showGenerator) {
@@ -3326,7 +3329,7 @@ export default function App() {
     // tracking it as a dep would cause an infinite effect loop. `lang` already
     // covers the translation-change case that matters for the title.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showGenerator, activeTab, lang, location.pathname]);
+  }, [showGenerator, activeTab, lang, location.pathname, seoSeite, seoLaedt]);
 
   // ─── Render ─────────────────────────────────────────────────────────────────
 
@@ -3370,7 +3373,7 @@ export default function App() {
                 <QrCode className="w-8 h-8 sm:w-10 sm:h-10" />
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                {seoSeiteFuer(location.pathname, lang)?.h1 || 'QR-Code Generator'}
+                {seoSeite ? seoSeite.h1 : seoLaedt ? '' : 'QR-Code Generator'}
               </h1>
             </div>
             <p className="text-base sm:text-lg font-semibold text-white/90 mb-1">
@@ -3876,9 +3879,9 @@ export default function App() {
           {/* Landing Page: Feature Cards */}
           <section className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14 w-full">
             {/* Startseite: Kopfzeile (mit H1) ist ausgeblendet → sichtbare H1 hier (DE aus SEO_SEITEN) */}
-            {seoSeiteFuer(location.pathname, lang) ? (
+            {seoLaedt ? null : seoSeite ? (
               <>
-                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-1">{seoSeiteFuer(location.pathname, lang)?.h1}</h1>
+                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-1">{seoSeite.h1}</h1>
                 <h2 className="text-lg sm:text-xl font-semibold text-gray-700 text-center mb-2">{t.landingTitle}</h2>
               </>
             ) : (
@@ -4054,7 +4057,7 @@ export default function App() {
         </>
       )}
 
-      <SeoInhalt pfad={location.pathname} lang={lang} />
+      <SeoInhalt seite={seoSeite} />
 
       {/* FAQ Section */}
       <section className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-12">

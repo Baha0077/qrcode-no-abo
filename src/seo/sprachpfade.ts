@@ -1,5 +1,5 @@
 // EINE Quelle für die Zuordnung deutsche Seite → englische Seite (hreflang-Paare).
-// Ratgeber-Seiten haben bewusst keine englische Fassung.
+// Ratgeber-Seiten haben bewusst keine englische Fassung (Gegenstück nur aus dieser Datei, kein Feld in den Daten).
 export const DE_ZU_EN: Record<string, string> = {
   '/': '/en',
   '/visitenkarten-qr-code': '/en/vcard-qr-code',
@@ -39,3 +39,20 @@ export const EN_ZU_DE: Record<string, string> = Object.fromEntries(
 //  Generator-Seiten mit neuem Generator: /standort-qr-code (geo:-Koordinaten), /girocode-qr-code (EPC-QR / GiroCode, SEPA-Überweisung)
 //  Ratgeber (kategorie 'ratgeber', kein Generator): /qr-code-ohne-abo, /statischer-vs-dynamischer-qr-code,
 //  /qr-code-groesse-drucken, /ean-nummer-beantragen
+
+// Ratgeber-Seiten (kategorie 'ratgeber', deutsch, ohne Generator) — klein gehalten, weil das Routing im Haupt-Paket sie braucht;
+// scripts/seo-pruefen.mjs gleicht die Liste mit den SEO-Daten ab.
+export const RATGEBER_PFADE: string[] = [
+  '/qr-code-ohne-abo',
+  '/statischer-vs-dynamischer-qr-code',
+  '/qr-code-groesse-drucken',
+  '/ean-nummer-beantragen',
+];
+
+// Pfad derselben Seite in der anderen Sprache — einzige Quelle ist dieses Modul
+export const gegenstueckVon = (pfad: string): string | undefined => DE_ZU_EN[pfad] ?? EN_ZU_DE[pfad];
+
+export const istEnglischerPfad = (pfad: string): boolean => pfad === '/en' || pfad.startsWith('/en/');
+
+// Deutscher Pfad, der in der App (ROUTE_MAP) zur englischen Adresse gehört; deutsche Pfade bleiben unverändert.
+export const dePfadVon = (pfad: string): string => EN_ZU_DE[pfad] ?? pfad;

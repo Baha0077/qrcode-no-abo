@@ -1,5 +1,6 @@
 import type { SeoSeite } from '../src/seo/typen';
-import { ALLE_SEITEN, gegenstueckVon } from '../src/seo/alle';
+import { ALLE_SEITEN } from '../src/seo/alle';
+import { gegenstueckVon } from '../src/seo/sprachpfade';
 import { BESCHRIFTUNG, type SeoSprache } from '../src/seo/beschriftung';
 import { BARCODE_ROUTES, EN_ROUTEN, QR_ROUTES, RATGEBER_ROUTES } from './routen';
 import { kanonUrl } from './sitemap';

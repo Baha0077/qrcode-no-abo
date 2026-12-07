@@ -1,15 +1,13 @@
-import { seoSeiteFuer } from '../seo/alle';
+import type { SeoSeite } from '../seo/typen';
 import { BESCHRIFTUNG } from '../seo/beschriftung';
 
 interface Props {
-  pfad: string;
-  lang: string;
+  seite: SeoSeite | undefined;   // aus useSeoSeite (undefined = noch nicht geladen oder keine Seite)
 }
 
 // Fachtext je Seite in Deutsch oder Englisch (Quelle: src/seo/, dieselben Daten wie im Server-HTML).
 // Erzeugt bewusst keine <h1>: die Überschrift der Seite liegt im Header von App.tsx.
-export default function SeoInhalt({ pfad, lang }: Props) {
-  const seite = seoSeiteFuer(pfad, lang);
+export default function SeoInhalt({ seite }: Props) {
   if (!seite) return null;
   const b = BESCHRIFTUNG[seite.sprache ?? 'de'];
 

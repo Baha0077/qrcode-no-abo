@@ -25,5 +25,6 @@ export interface SeoSeite {
   faq: SeoFaq[];                 // 4–6 seitenspezifische Fragen
   zuletztGeaendert: string;      // ISO-Datum YYYY-MM-DD, wird in die Sitemap übernommen
   sprache?: 'de' | 'en';         // fehlt = 'de'
-  gegenstueck?: string;          // Pfad derselben Seite in der anderen Sprache (für hreflang), siehe sprachpfade.ts
+  keywords?: string;             // meta keywords (kommagetrennt); fehlt = kein Keywords-Tag
+  verwandt?: string[];           // nur Ratgeber: Pfade passender Generator-Seiten (Links am Seitenende)
 }
