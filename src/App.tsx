@@ -1934,14 +1934,15 @@ export default function App() {
 
   // Load stats on mount and after unlock + count visitor once per session
   useEffect(() => {
+    // Nur echte Zahlen übernehmen — Fehlerantworten (403/429 als JSON) ließen sonst die ganze Seite abstürzen
     fetch('/api/stats').then(r => r.json()).then(d => {
-      setGlobalCounter(d.qrCodes);
-      setVisitorCount(d.visitors);
+      if (typeof d?.qrCodes === 'number') setGlobalCounter(d.qrCodes);
+      if (typeof d?.visitors === 'number') setVisitorCount(d.visitors);
     }).catch(() => {});
     // Count visitor once per session
     if (!sessionStorage.getItem('qr_visited')) {
       sessionStorage.setItem('qr_visited', '1');
-      fetch('/api/visitor', { method: 'POST' }).then(r => r.json()).then(d => setVisitorCount(d.count)).catch(() => {});
+      fetch('/api/visitor', { method: 'POST' }).then(r => r.json()).then(d => { if (typeof d?.count === 'number') setVisitorCount(d.count); }).catch(() => {});
     }
   }, []);
 
@@ -3351,7 +3352,7 @@ export default function App() {
                 <QrCode className="w-8 h-8 sm:w-10 sm:h-10" />
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                QR-Code Generator
+                {(lang === 'de' && SEO_SEITEN[location.pathname]?.h1) || 'QR-Code Generator'}
               </h1>
             </div>
             <p className="text-base sm:text-lg font-semibold text-white/90 mb-1">
@@ -3856,9 +3857,15 @@ export default function App() {
         <>
           {/* Landing Page: Feature Cards */}
           <section className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14 w-full">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-2">
-              {t.landingTitle}
-            </h2>
+            {/* Startseite: Kopfzeile (mit H1) ist ausgeblendet → sichtbare H1 hier (DE aus SEO_SEITEN) */}
+            {lang === 'de' && SEO_SEITEN['/'] ? (
+              <>
+                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-1">{SEO_SEITEN['/'].h1}</h1>
+                <h2 className="text-lg sm:text-xl font-semibold text-gray-700 text-center mb-2">{t.landingTitle}</h2>
+              </>
+            ) : (
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-2">{t.landingTitle}</h1>
+            )}
             <p className="text-gray-500 text-center mb-6 text-sm sm:text-base">
               {t.landingSubtitle}
             </p>
