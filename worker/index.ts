@@ -1,4 +1,4 @@
-import { ALLE_ROUTEN } from './routen';
+import { SEITEN_PFADE } from './routen';
 import { render404, renderSeite } from './seiten-html';
 import { llmsTxt, sitemapXml } from './sitemap';
 import { pruefeWeiterleitung } from './weiterleitungen';
@@ -213,7 +213,7 @@ async function handleRequest(request: Request, env: Env): Promise<Response> {
     // Seiten-HTML: für alle Besucher (Bot oder Mensch) dieselbe Fassung
     if (request.method === 'GET' || request.method === 'HEAD') {
       const pfad = url.pathname;
-      if (pfad === '/' || ALLE_ROUTEN.includes(pfad)) return renderSeite(request, env, pfad);
+      if (SEITEN_PFADE.includes(pfad)) return renderSeite(request, env, pfad);
       if (pfad === '/sitemap.xml') {
         return new Response(sitemapXml(), { headers: { 'Content-Type': 'application/xml;charset=UTF-8', 'Cache-Control': 'public, max-age=300' } });
       }

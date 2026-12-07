@@ -1,71 +1,9 @@
-import { SEO_SEITEN } from '../src/seo/inhalte';
-import type { SeoSeite } from '../src/seo/typen';
-import { BARCODE_ROUTES, KEYWORDS, QR_ROUTES, START_KEYWORDS } from './routen';
+import { ALLE_SEITEN } from '../src/seo/alle';
+import { getNavLinksHtml, hreflangHtml, inhaltHtml, jsonLdBloecke, LANG_BLOCK_STYLE, spracheVon } from './inhalt-html';
+import { KEYWORDS, START_KEYWORDS } from './routen';
 import { kanonUrl } from './sitemap';
 
 const SUFFIX = ' | qrcode-no-abo.de';
-const LANG_BLOCK_STYLE = 'max-width:900px;margin:0 auto;padding:1rem;font-family:system-ui,sans-serif';
-
-export function escapeHtml(str: string): string {
-  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-// Echte <a href>-Links zu allen anderen Seiten (Crawler finden Unterseiten über die Linkstruktur).
-export function getNavLinksHtml(excludePath: string): string {
-  const link = (p: string) => {
-    const s = SEO_SEITEN[p];
-    return s && p !== excludePath ? `<li><a href="${escapeHtml(p)}">${escapeHtml(s.h1)}</a></li>` : '';
-  };
-  const start = excludePath === '/' ? '' : '<li><a href="/">Startseite</a></li>';
-  return `<nav aria-label="Alle Generatoren"><h2>Alle QR-Code-Typen</h2><ul>${start}${QR_ROUTES.map(link).join('')}</ul>` +
-    `<h2>Alle Barcode-Typen</h2><ul>${BARCODE_ROUTES.map(link).join('')}</ul></nav>`;
-}
-
-function inhaltHtml(s: SeoSeite): string {
-  const abschnitte = s.abschnitte.map(a =>
-    `<section><h2>${escapeHtml(a.ueberschrift)}</h2>${a.absaetze.map(t => `<p>${escapeHtml(t)}</p>`).join('')}` +
-    (a.liste ? `<ul>${a.liste.map(l => `<li>${escapeHtml(l)}</li>`).join('')}</ul>` : '') + `</section>`
-  ).join('');
-  const faq = s.faq.length
-    ? `<section><h2>Häufige Fragen</h2>${s.faq.map(f => `<h3>${escapeHtml(f.frage)}</h3><p>${escapeHtml(f.antwort)}</p>`).join('')}</section>`
-    : '';
-  return `<div style="${LANG_BLOCK_STYLE}"><main><h1>${escapeHtml(s.h1)}</h1><p>${escapeHtml(s.einleitung)}</p>` +
-    `<section><h2>So geht's</h2><ol>${s.schritte.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ol></section>` +
-    `${abschnitte}${faq}</main>${getNavLinksHtml(s.pfad)}</div>`;
-}
-
-function jsonLdBloecke(s: SeoSeite): object[] {
-  const url = kanonUrl(s.pfad);
-  const bloecke: object[] = [{
-    '@context': 'https://schema.org',
-    '@type': s.kategorie === 'barcode' ? 'SoftwareApplication' : 'WebApplication',
-    name: s.h1,
-    url,
-    description: s.beschreibung,
-    applicationCategory: 'UtilityApplication',
-    operatingSystem: 'Web',
-    inLanguage: 'de',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-  }];
-  if (s.pfad !== '/') {
-    bloecke.push({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Startseite', item: kanonUrl('/') },
-        { '@type': 'ListItem', position: 2, name: s.h1, item: url },
-      ],
-    });
-  }
-  if (s.faq.length) {
-    bloecke.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: s.faq.map(f => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })),
-    });
-  }
-  return bloecke;
-}
 
 const jsonLdTag = (o: object) =>
   `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
@@ -88,13 +26,13 @@ function antwort(res: Response, status: number, cache: string): Response {
 const setzeContent = (wert: string) => ({ element(e: Element) { e.setAttribute('content', wert); } });
 
 export async function renderSeite(request: Request, env: AssetsEnv, pfad: string): Promise<Response> {
-  const s = SEO_SEITEN[pfad];
+  const s = ALLE_SEITEN[pfad];
   if (!s) return new Response(`SEO-Eintrag fehlt für ${pfad}`, { status: 500 });
   const index = await holeIndex(request, env);
   const url = kanonUrl(pfad);
-  const keywords = pfad === '/' ? START_KEYWORDS : KEYWORDS[pfad];
-  const kopf = `<link rel="alternate" hreflang="de" href="${url}" /><link rel="alternate" hreflang="x-default" href="${url}" />` +
-    jsonLdBloecke(s).map(jsonLdTag).join('');
+  const keywords = pfad === '/' ? START_KEYWORDS : s.sprache === 'en' ? undefined : KEYWORDS[pfad];
+  const kopf = hreflangHtml(s) + jsonLdBloecke(s).map(jsonLdTag).join('');
+  const sprache = spracheVon(s);
 
   let rw = new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(`${s.titel}${SUFFIX}`); } })
@@ -107,7 +45,12 @@ export async function renderSeite(request: Request, env: AssetsEnv, pfad: string
     .on('link[rel="canonical"]', { element(e) { e.setAttribute('href', url); } })
     .on('head', { element(e) { e.append(kopf, { html: true }); } })
     .on('div#root', { element(e) { e.setInnerContent(inhaltHtml(s), { html: true }); } });
-  if (keywords) rw = rw.on('meta[name="keywords"]', setzeContent(keywords));
+  // html lang + og:locale je Sprache; ohne eigene Keywords (englische Seiten) entfällt das deutsche Keywords-Tag
+  rw = rw.on('html', { element(e) { e.setAttribute('lang', sprache); } })
+    .on('head', { element(e) { e.append(`<meta property="og:locale" content="${sprache === 'en' ? 'en_US' : 'de_DE'}" />`, { html: true }); } });
+  rw = keywords
+    ? rw.on('meta[name="keywords"]', setzeContent(keywords))
+    : rw.on('meta[name="keywords"]', { element(e) { e.remove(); } });
   return antwort(rw.transform(index), 200, 'public, max-age=300');
 }
 

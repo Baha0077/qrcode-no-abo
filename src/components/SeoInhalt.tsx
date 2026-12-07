@@ -1,26 +1,27 @@
-import { SEO_SEITEN } from '../seo/inhalte';
+import { seoSeiteFuer } from '../seo/alle';
+import { BESCHRIFTUNG } from '../seo/beschriftung';
 
 interface Props {
   pfad: string;
   lang: string;
 }
 
-// Deutscher Fachtext je Seite (Quelle: src/seo/inhalte.ts, dieselben Daten wie im Server-HTML).
+// Fachtext je Seite in Deutsch oder Englisch (Quelle: src/seo/, dieselben Daten wie im Server-HTML).
 // Erzeugt bewusst keine <h1>: die Überschrift der Seite liegt im Header von App.tsx.
 export default function SeoInhalt({ pfad, lang }: Props) {
-  if (lang !== 'de') return null;
-  const seite = SEO_SEITEN[pfad];
+  const seite = seoSeiteFuer(pfad, lang);
   if (!seite) return null;
+  const b = BESCHRIFTUNG[seite.sprache ?? 'de'];
 
   return (
     <section
-      aria-label="Ratgeber"
+      aria-label={b.bereich}
       className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-8 text-gray-700"
     >
       <p className="text-base leading-relaxed">{seite.einleitung}</p>
 
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
-        <h2 className="text-lg font-semibold text-gray-900 mb-3">So geht&apos;s</h2>
+        <h2 className="text-lg font-semibold text-gray-900 mb-3">{b.schritte}</h2>
         <ol className="list-decimal pl-5 space-y-1.5 text-sm leading-relaxed">
           {seite.schritte.map((s, i) => (
             <li key={i}>{s}</li>
@@ -48,7 +49,7 @@ export default function SeoInhalt({ pfad, lang }: Props) {
 
       {seite.faq.length > 0 && (
         <div>
-          <h2 className="text-lg font-semibold text-gray-900 mb-3">Häufige Fragen</h2>
+          <h2 className="text-lg font-semibold text-gray-900 mb-3">{b.faq}</h2>
           <div className="space-y-3">
             {seite.faq.map((f, i) => (
               <details key={i} className="group bg-white rounded-xl border border-gray-200 shadow-sm">

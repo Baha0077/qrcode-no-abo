@@ -237,7 +237,7 @@ export const SEO_EN_2: Record<string, SeoSeite> = {
     einleitung: 'Enter the latitude and longitude of a place, or use your current position, and get a QR code that opens that spot in a maps app. Ideal for shop entrances, meeting points, event venues and parking spaces.',
     schritte: [
       'Enter the coordinates in the “Latitude” and “Longitude” fields in decimal degrees, for example 51.2277 and 6.7735, or click “Use my location” and allow your browser to share your position.',
-      'Choose the format: “Google Maps link (recommended)” or “geo: link”.',
+      'Choose the “Format”: “Google Maps link (recommended)” or “geo: link”.',
       'Check the preview, adjust colors, frame text and logo if you wish.',
       'Download the PNG or SVG and scan it with a phone to confirm that the correct place opens.',
     ],
@@ -309,10 +309,10 @@ export const SEO_EN_2: Record<string, SeoSeite> = {
     titel: 'EPC QR Code Generator (GiroCode / SEPA QR) – Free',
     beschreibung: 'Create a free EPC QR code (GiroCode, SEPA QR) for euro bank transfers: name, IBAN, amount, reference. No subscription, no sign-up, runs in your browser.',
     h1: 'Free EPC QR Code Generator (GiroCode / SEPA QR Code)',
-    einleitung: 'An EPC QR code lets your customers pay by scanning it with their banking app: recipient, IBAN, amount and reference are filled in automatically. Enter your details, and the code is created in your browser.',
+    einleitung: 'An EPC QR code lets your customers pay by scanning it with their banking app: payee, IBAN, amount and payment reference are filled in automatically. Enter your details, and the code is created in your browser.',
     schritte: [
-      'Enter the recipient name (up to 70 characters) and the IBAN of the account that should receive the money. The IBAN is checked against its checksum.',
-      'Optionally enter the BIC, an amount in EUR and a remittance text (up to 140 characters), such as an invoice number.',
+      'Enter the account holder in the “Payee (name)” field (up to 70 characters) and the account number in the “IBAN” field. The IBAN is checked against its checksum.',
+      'Optionally fill in “BIC (optional)”, “Amount in EUR (optional)” and “Payment reference (optional)” (up to 140 characters), such as an invoice number.',
       'Check the preview and, if you like, adjust colors and frame text.',
       'Download the PNG or SVG, then scan the code with your own banking app to confirm that all fields are correct before you print or send it.',
     ],
@@ -330,11 +330,11 @@ export const SEO_EN_2: Record<string, SeoSeite> = {
           'Each field in the generator maps to a field in the standard, and some have strict length limits. The generator enforces them, so the code stays valid.',
         ],
         liste: [
-          'Recipient name: required, up to 70 characters. Use the name of the account holder.',
+          'Payee (name): required, up to 70 characters. Use the name of the account holder.',
           'IBAN: required. The generator validates the checksum, so typing errors are caught before a code is created.',
-          'BIC: optional. Within the SEPA area the IBAN is normally sufficient.',
-          'Amount in EUR: optional. Leave it empty if the payer should enter the sum.',
-          'Remittance text: optional, up to 140 characters, for example an invoice number or a purpose such as “Membership 2027”.',
+          'BIC (optional): within the SEPA area the IBAN is normally sufficient.',
+          'Amount in EUR (optional): leave it empty if the payer should enter the sum.',
+          'Payment reference (optional): up to 140 characters, for example an invoice number or a purpose such as “Membership 2027”.',
         ],
       },
       {

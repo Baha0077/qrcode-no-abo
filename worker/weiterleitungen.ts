@@ -1,4 +1,4 @@
-import { ALLE_ROUTEN } from './routen';
+import { ALLE_ROUTEN, EN_ROUTEN } from './routen';
 
 function istLokal(host: string): boolean {
   return host === 'localhost' || host === '127.0.0.1' || host.endsWith('.workers.dev');
@@ -24,7 +24,7 @@ export function pruefeWeiterleitung(request: Request, url: URL): Response | null
   if (pfad === '/index.html') pfad = '/';
   if (pfad.length > 1) pfad = pfad.replace(/\/+$/, '') || '/';
   const klein = pfad.toLowerCase();
-  if (ALLE_ROUTEN.includes(klein)) pfad = klein;
+  if (ALLE_ROUTEN.includes(klein) || EN_ROUTEN.includes(klein)) pfad = klein;
 
   const zielSchema = lokal ? url.protocol : 'https:';
   const zielHost = lokal ? url.host : host.replace(/^www\./, '');

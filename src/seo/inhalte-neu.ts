@@ -307,9 +307,9 @@ export const SEO_NEU: Record<string, SeoSeite> = {
     h1: 'GiroCode (EPC-QR-Code) erstellen',
     einleitung: 'Ein GiroCode ist ein QR-Code, den Banking-Apps als SEPA-Überweisung einlesen: Empfänger, IBAN, Betrag und Verwendungszweck sind schon eingetragen. Du erstellst ihn hier kostenlos und fügst ihn zum Beispiel in Rechnungen ein.',
     schritte: [
-      'Trage den Empfänger ein (höchstens 70 Zeichen) und gib die IBAN ein. Der Generator prüft die Prüfsumme der IBAN.',
-      'Ergänze optional die BIC und den Betrag in Euro. Ohne Betrag legt der Zahlende die Summe selbst fest.',
-      'Schreibe den Verwendungszweck (höchstens 140 Zeichen), zum Beispiel die Rechnungsnummer.',
+      'Trage im Feld „Empfänger (Name)“ den Kontoinhaber ein (höchstens 70 Zeichen) und gib im Feld „IBAN“ die Kontonummer ein. Der Generator prüft die Prüfsumme der IBAN.',
+      'Ergänze optional „BIC (optional)“ und „Betrag in EUR (optional)“. Ohne Betrag legt der Zahlende die Summe selbst fest.',
+      'Schreibe im Feld „Verwendungszweck (optional)“ den Zahlungsgrund (höchstens 140 Zeichen), zum Beispiel die Rechnungsnummer.',
       'Scanne die Vorschau mit einer Banking-App mit Scan-Funktion und vergleiche alle Felder.',
       'Lade den Code als PNG oder SVG herunter und füge ihn in Rechnung oder Spendenaufruf ein.',
     ],

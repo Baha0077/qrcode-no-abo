@@ -1,15 +1,20 @@
-// Routen-Liste (Reihenfolge wie src/App.tsx ROUTE_MAP) + Keywords je Route.
-export const QR_ROUTES = [
-  '/visitenkarten-qr-code', '/link-qr-code', '/google-bewertung-qr-code', '/wifi-qr-code',
-  '/email-qr-code', '/kalender-qr-code', '/sms-qr-code', '/telefon-qr-code',
-  '/whatsapp-qr-code', '/instagram-qr-code', '/tiktok-qr-code', '/facebook-qr-code',
-  '/youtube-qr-code', '/linkedin-qr-code', '/x-twitter-qr-code',
-];
-export const BARCODE_ROUTES = [
-  '/ean-13-barcode-generator', '/ean-8-barcode-generator', '/upc-a-barcode-generator',
-  '/code-128-barcode-generator', '/code-39-barcode-generator', '/itf-14-barcode-generator',
-];
-export const ALLE_ROUTEN: string[] = [...QR_ROUTES, ...BARCODE_ROUTES];
+// Routen-Listen werden aus den SEO-Daten abgeleitet (src/seo/inhalte.ts, src/seo/en/) — keine zweite Pflege.
+// Reihenfolge der Generator-Routen = Reihenfolge der Daten (wie src/App.tsx ROUTE_MAP).
+import { SEO_SEITEN } from '../src/seo/inhalte';
+import { SEO_SEITEN_EN } from '../src/seo/en';
+
+const pfadeVon = (k: string): string[] =>
+  Object.values(SEO_SEITEN).filter(s => s.kategorie === k).map(s => s.pfad);
+
+export const QR_ROUTES: string[] = pfadeVon('qr');
+export const BARCODE_ROUTES: string[] = pfadeVon('barcode');
+export const RATGEBER_ROUTES: string[] = pfadeVon('ratgeber');
+// Deutsche Seiten ohne Startseite ('/')
+export const ALLE_ROUTEN: string[] = [...QR_ROUTES, ...BARCODE_ROUTES, ...RATGEBER_ROUTES];
+// Englische Seiten inkl. Startseite '/en'
+export const EN_ROUTEN: string[] = Object.keys(SEO_SEITEN_EN);
+// Alle Pfade, für die der Worker eine Seite ausliefert
+export const SEITEN_PFADE: string[] = ['/', ...ALLE_ROUTEN, ...EN_ROUTEN];
 
 export const START_KEYWORDS =
   'qr code generator, barcode generator, ean-13, ean-8, upc-a, code 128, code 39, itf-14, prüfziffer berechnen, kostenlos, ohne abo, visitenkarte, wifi, vcard';
@@ -30,6 +35,15 @@ export const KEYWORDS: Record<string, string> = {
   '/youtube-qr-code': 'youtube qr code, youtube kanal qr code, video qr code',
   '/linkedin-qr-code': 'linkedin qr code, linkedin profil qr code',
   '/x-twitter-qr-code': 'twitter qr code, x qr code, twitter profil qr code',
+  '/speisekarte-qr-code': 'speisekarte qr code, menü qr code, restaurant qr code, getränkekarte qr code',
+  '/pdf-qr-code': 'pdf qr code, pdf qr code erstellen, dokument qr code, flyer qr code',
+  '/paypal-qr-code': 'paypal qr code, paypal.me qr code, spenden qr code, bezahlen qr code',
+  '/standort-qr-code': 'standort qr code, google maps qr code, geo qr code, adresse qr code',
+  '/girocode-qr-code': 'girocode erstellen, epc qr code, sepa überweisung qr code, zahlungs qr code',
+  '/qr-code-ohne-abo': 'qr code ohne abo, qr code kostenlos, qr code ohne ablaufdatum, qr code ohne registrierung',
+  '/statischer-vs-dynamischer-qr-code': 'statischer qr code, dynamischer qr code, qr code unterschied, qr code tracking',
+  '/qr-code-groesse-drucken': 'qr code größe, qr code drucken, qr code mindestgröße, qr code druckvorlage',
+  '/ean-nummer-beantragen': 'ean nummer beantragen, gs1 deutschland, ean kaufen, gtin beantragen, barcode für produkte',
   '/ean-13-barcode-generator': 'ean-13 generator, ean 13 barcode erstellen, ean pr\u00fcfziffer berechnen, ean-13 check digit',
   '/ean-8-barcode-generator': 'ean-8 generator, ean 8 barcode, ean-8 pr\u00fcfziffer, ean-8 check digit',
   '/upc-a-barcode-generator': 'upc-a generator, upc barcode erstellen, upc-a check digit, upc pr\u00fcfziffer',

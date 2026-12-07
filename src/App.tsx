@@ -17,7 +17,8 @@ import { useTranslations } from './useTranslations';
 import { useStandort, StandortFormular } from './components/StandortGenerator';
 import { useGirocode, GirocodeFormular } from './components/GirocodeGenerator';
 import SeoInhalt from './components/SeoInhalt';
-import { SEO_SEITEN } from './seo/inhalte';
+import { useSprachwahl } from './useSprachwahl';
+import { dePfadVon, seoSeiteFuer } from './seo/alle';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -1855,24 +1856,11 @@ const BARCODE_FONTS = {
 } as const;
 type BarcodeFontKey = keyof typeof BARCODE_FONTS;
 
-const istSprache = (c: string): c is LangCode => LANGUAGES.some(l => l.code === c);
-
 export default function App() {
-  // Language
-  const [lang, setLang] = useState<LangCode>(() => {
-    const saved = localStorage.getItem('qr_lang');
-    if (saved && istSprache(saved)) return saved;
-    const browserLang = navigator.language.split('-')[0];
-    if (istSprache(browserLang)) return browserLang;
-    return 'de';
-  });
+  // Language (gekoppelt an die Adresse: /en/... = Englisch, siehe useSprachwahl.ts)
+  const { lang, setLang, zielPfad } = useSprachwahl();
 
   const t = useTranslations(lang);
-
-  useEffect(() => {
-    localStorage.setItem('qr_lang', lang);
-    document.documentElement.lang = lang;
-  }, [lang]);
 
   // FAQ data from translations
   const faqData = [
@@ -1891,11 +1879,11 @@ export default function App() {
   const location = useLocation();
 
   const [activeTab, setActiveTab] = useState<TabType>(() => {
-    const path = window.location.pathname;
+    const path = dePfadVon(window.location.pathname);
     return ROUTE_MAP[path] || 'visitenkarte';
   });
   const [showGenerator, setShowGenerator] = useState(() => {
-    const path = window.location.pathname;
+    const path = dePfadVon(window.location.pathname);
     return path !== '/' && !!ROUTE_MAP[path];
   });
   const [toast, setToast] = useState<string | null>(null);
@@ -1910,7 +1898,7 @@ export default function App() {
 
   // Sync URL to tab state on URL changes (browser back/forward)
   useEffect(() => {
-    const path = location.pathname;
+    const path = dePfadVon(location.pathname);
     if (path === '/') {
       setShowGenerator(false);
     } else if (ROUTE_MAP[path]) {
@@ -1937,7 +1925,7 @@ export default function App() {
       setUseLogo(false);
       setCustomLogo(null);
     }
-    navigate(TAB_TO_ROUTE[tab] || '/');
+    navigate(zielPfad(TAB_TO_ROUTE[tab] || '/'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -3322,7 +3310,7 @@ export default function App() {
 
   // ─── Dynamic Page Title ──────────────────────────────────────────────────
   useEffect(() => {
-    const seoSeite = lang === 'de' ? SEO_SEITEN[location.pathname] : undefined;
+    const seoSeite = seoSeiteFuer(location.pathname, lang);
     if (seoSeite) {
       document.title = `${seoSeite.titel} | qrcode-no-abo.de`;
     } else if (!showGenerator) {
@@ -3381,7 +3369,7 @@ export default function App() {
                 <QrCode className="w-8 h-8 sm:w-10 sm:h-10" />
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                {(lang === 'de' && SEO_SEITEN[location.pathname]?.h1) || 'QR-Code Generator'}
+                {seoSeiteFuer(location.pathname, lang)?.h1 || 'QR-Code Generator'}
               </h1>
             </div>
             <p className="text-base sm:text-lg font-semibold text-white/90 mb-1">
@@ -3426,7 +3414,7 @@ export default function App() {
           <div className="bg-white border-b border-gray-200">
             <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-2">
               <button
-                onClick={() => navigate('/')}
+                onClick={() => navigate(zielPfad('/'))}
                 className="inline-flex items-center gap-1.5 text-sm text-gray-600 hover:text-red-600 transition-colors cursor-pointer font-medium"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -3864,7 +3852,7 @@ export default function App() {
                 {FEATURE_CARDS.filter(card => card.id !== activeTab).map(card => (
                   <button
                     key={card.id}
-                    onClick={() => { navigate(TAB_TO_ROUTE[card.id] || '/'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    onClick={() => { navigate(zielPfad(TAB_TO_ROUTE[card.id] || '/')); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                     className="bg-white rounded-xl border border-gray-200 p-3 hover:shadow-md hover:border-red-300 transition-all cursor-pointer text-center group"
                   >
                     <div className="flex justify-center mb-2">
@@ -3887,9 +3875,9 @@ export default function App() {
           {/* Landing Page: Feature Cards */}
           <section className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14 w-full">
             {/* Startseite: Kopfzeile (mit H1) ist ausgeblendet → sichtbare H1 hier (DE aus SEO_SEITEN) */}
-            {lang === 'de' && SEO_SEITEN['/'] ? (
+            {seoSeiteFuer(location.pathname, lang) ? (
               <>
-                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-1">{SEO_SEITEN['/'].h1}</h1>
+                <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-1">{seoSeiteFuer(location.pathname, lang)?.h1}</h1>
                 <h2 className="text-lg sm:text-xl font-semibold text-gray-700 text-center mb-2">{t.landingTitle}</h2>
               </>
             ) : (
