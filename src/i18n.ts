@@ -77,6 +77,32 @@ export interface Translations {
   descTwitter: string;
   descKalender: string;
 
+  // Neue Generatoren (Standort, GiroCode)
+  tabStandort: string;
+  descStandort: string;
+  tabGirocode: string;
+  descGirocode: string;
+  standortLat: string;
+  standortLng: string;
+  standortMeinStandort: string;
+  standortFormat: string;
+  standortFormatMaps: string;
+  standortFormatGeo: string;
+  standortFehlerLat: string;
+  standortFehlerLng: string;
+  standortGeoFehler: string;
+  girocodeName: string;
+  girocodeIban: string;
+  girocodeBic: string;
+  girocodeBetrag: string;
+  girocodeZweck: string;
+  girocodeFehlerName: string;
+  girocodeFehlerIban: string;
+  girocodeFehlerBic: string;
+  girocodeFehlerBetrag: string;
+  girocodeFehlerZweck: string;
+  girocodeFehlerLang: string;
+
   // Form labels
   vorname: string;
   nachname: string;

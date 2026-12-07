@@ -9,17 +9,19 @@ import {
   Globe, Linkedin, FileText, Link, Upload, X, Shield, Smartphone,
   CheckCircle2, Zap, Lock, FileDown, FileUp, Wifi, MessageSquare,
   ChevronDown, ArrowLeft, Coffee, MessageCircle, Palette, AlertTriangle,
-  Search, Info, Calendar
+  Search, Info, Calendar, Landmark
 } from 'lucide-react';
 import { buildCalendarEvent } from './ical';
 import { LANGUAGES, LangCode } from './i18n';
-import { translations } from './translations';
+import { useTranslations } from './useTranslations';
+import { useStandort, StandortFormular } from './components/StandortGenerator';
+import { useGirocode, GirocodeFormular } from './components/GirocodeGenerator';
 import SeoInhalt from './components/SeoInhalt';
 import { SEO_SEITEN } from './seo/inhalte';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-type TabType = 'visitenkarte' | 'link' | 'google-review' | 'wifi' | 'email' | 'kalender' | 'sms' | 'telefon' | 'whatsapp' | 'instagram' | 'tiktok' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'ean13' | 'ean8' | 'upca' | 'code128' | 'code39' | 'itf14';
+type TabType = 'visitenkarte' | 'link' | 'google-review' | 'wifi' | 'email' | 'kalender' | 'sms' | 'telefon' | 'whatsapp' | 'instagram' | 'tiktok' | 'facebook' | 'youtube' | 'linkedin' | 'twitter' | 'standort' | 'girocode' | 'ean13' | 'ean8' | 'upca' | 'code128' | 'code39' | 'itf14';
 
 interface BusinessCardData {
   vorname: string;
@@ -76,6 +78,12 @@ export const ROUTE_MAP: Record<string, TabType> = {
   '/youtube-qr-code': 'youtube',
   '/linkedin-qr-code': 'linkedin',
   '/x-twitter-qr-code': 'twitter',
+  '/standort-qr-code': 'standort',
+  '/girocode-qr-code': 'girocode',
+  // Alias-Routen: zeigen den Link-Generator, behalten aber ihre eigene URL (eigener SEO-Text)
+  '/speisekarte-qr-code': 'link',
+  '/pdf-qr-code': 'link',
+  '/paypal-qr-code': 'link',
   '/ean-13-barcode-generator': 'ean13',
   '/ean-8-barcode-generator': 'ean8',
   '/upc-a-barcode-generator': 'upca',
@@ -84,9 +92,11 @@ export const ROUTE_MAP: Record<string, TabType> = {
   '/itf-14-barcode-generator': 'itf14',
 };
 
-const TAB_TO_ROUTE: Record<TabType, string> = Object.fromEntries(
-  Object.entries(ROUTE_MAP).map(([route, tab]) => [tab, route])
-) as Record<TabType, string>;
+// Erste Route je Tab gewinnt, damit Alias-Routen die Hauptroute nicht überschreiben
+const TAB_TO_ROUTE = Object.entries(ROUTE_MAP).reduce((acc, [route, tab]) => {
+  if (!(tab in acc)) acc[tab] = route;
+  return acc;
+}, {} as Record<TabType, string>);
 
 function calculateEANCheckDigit(digits: string): number {
   const len = digits.length;
@@ -1845,17 +1855,19 @@ const BARCODE_FONTS = {
 } as const;
 type BarcodeFontKey = keyof typeof BARCODE_FONTS;
 
+const istSprache = (c: string): c is LangCode => LANGUAGES.some(l => l.code === c);
+
 export default function App() {
   // Language
   const [lang, setLang] = useState<LangCode>(() => {
     const saved = localStorage.getItem('qr_lang');
-    if (saved && translations[saved as LangCode]) return saved as LangCode;
+    if (saved && istSprache(saved)) return saved;
     const browserLang = navigator.language.split('-')[0];
-    if (translations[browserLang as LangCode]) return browserLang as LangCode;
+    if (istSprache(browserLang)) return browserLang;
     return 'de';
   });
 
-  const t = translations[lang];
+  const t = useTranslations(lang);
 
   useEffect(() => {
     localStorage.setItem('qr_lang', lang);
@@ -1893,6 +1905,8 @@ export default function App() {
   const [donateAmount, setDonateAmount] = useState<string>('');
 
   const isBarcode = BARCODE_TABS.includes(activeTab as typeof BARCODE_TABS[number]);
+  const standort = useStandort();
+  const girocode = useGirocode();
 
   // Sync URL to tab state on URL changes (browser back/forward)
   useEffect(() => {
@@ -2175,6 +2189,10 @@ export default function App() {
         }
         return '';
       }
+      case 'standort':
+        return standort.qrValue;
+      case 'girocode':
+        return girocode.qrValue;
       default:
         return '';
     }
@@ -2227,7 +2245,8 @@ export default function App() {
       : null;
 
   // QR version & minimum print size estimation
-  const qrLevel = logoSrc ? 'Q' : 'M';
+  // GiroCode: EPC-Vorgabe = Fehlerkorrektur M, auch mit Logo
+  const qrLevel = logoSrc && activeTab !== 'girocode' ? 'Q' : 'M';
   const qrVersion = estimateQrVersion(qrValue.length, qrLevel);
   const qrModules = 4 * qrVersion + 17 + 8;
   const minPrintSizeCm = getMinPrintSizeCm(qrVersion);
@@ -2777,6 +2796,12 @@ export default function App() {
           </div>
         );
 
+      case 'standort':
+        return <StandortFormular t={t} s={standort} />;
+
+      case 'girocode':
+        return <GirocodeFormular t={t} s={girocode} />;
+
       case 'twitter':
         return (
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-6">
@@ -3221,6 +3246,8 @@ export default function App() {
       case 'youtube': return `youtube-qr-${youtubeChannel || 'code'}`;
       case 'linkedin': return `linkedin-qr-${linkedinUser || 'code'}`;
       case 'twitter': return `x-qr-${twitterUser || 'code'}`;
+      case 'standort': return 'standort-qr-code';
+      case 'girocode': return 'girocode-qr-code';
       case 'ean13': return `ean13-barcode`;
       case 'ean8': return `ean8-barcode`;
       case 'upca': return `upca-barcode`;
@@ -3282,6 +3309,8 @@ export default function App() {
     { id: 'youtube', title: t.tabYoutube, icon: <YouTubeIcon />, description: t.descYoutube, qrValue: 'https://youtube.com', category: 'qrcode' },
     { id: 'linkedin', title: t.tabLinkedin, icon: <LinkedInIcon />, description: t.descLinkedin, qrValue: 'https://linkedin.com', category: 'qrcode' },
     { id: 'twitter', title: t.tabTwitter, icon: <XIcon />, description: t.descTwitter, qrValue: 'https://x.com', category: 'qrcode' },
+    { id: 'standort', title: t.tabStandort, icon: <MapPin className="w-5 h-5 text-red-600" />, description: t.descStandort, qrValue: 'geo:51.2277,6.7735', category: 'qrcode' },
+    { id: 'girocode', title: t.tabGirocode, icon: <Landmark className="w-5 h-5 text-red-600" />, description: t.descGirocode, qrValue: 'BCD\n002\n1\nSCT\n\nMax Mustermann\nDE89370400440532013000', category: 'qrcode' },
     // Barcode types
     { id: 'ean13', title: t.tabEan13, icon: <BarcodeIcon className="w-5 h-5 text-gray-700" />, description: t.descEan13, category: 'barcode' },
     { id: 'ean8', title: t.tabEan8, icon: <BarcodeIcon className="w-5 h-5 text-gray-700" />, description: t.descEan8, category: 'barcode' },
@@ -3581,7 +3610,7 @@ export default function App() {
                           qrValue={qrValue}
                           qrSize={previewPx}
                           qrColor={qrColor}
-                          qrLevel={logoSrc ? 'Q' : 'M'}
+                          qrLevel={qrLevel}
                           imageSettings={
                             logoSrc
                               ? {
