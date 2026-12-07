@@ -60,7 +60,7 @@ const BARCODE_CONFIG: Record<string, { format: string; length: number; alphanume
   itf14: { format: 'ITF14', length: 13, alphanumeric: false, checkDigit: true },
 };
 
-const ROUTE_MAP: Record<string, TabType> = {
+export const ROUTE_MAP: Record<string, TabType> = {
   '/visitenkarten-qr-code': 'visitenkarte',
   '/link-qr-code': 'link',
   '/google-bewertung-qr-code': 'google-review',
