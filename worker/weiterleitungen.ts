@@ -1,7 +1,5 @@
 import { ALLE_ROUTEN } from './routen';
 
-const KANON_HOST = 'qrcode-no-abo.de';
-
 function istLokal(host: string): boolean {
   return host === 'localhost' || host === '127.0.0.1' || host.endsWith('.workers.dev');
 }
