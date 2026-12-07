@@ -2328,24 +2328,34 @@ export default function App() {
   // ─── Browser History Support ──────────────────────────────────────────────
   // Handled by react-router-dom (useNavigate/useLocation) - popstate is automatic
 
+  // Vollständiger Barcode-Wert (bei EAN/UPC/ITF inkl. berechneter Prüfziffer) — für Darstellung und Dateiname
+  const barcodeVollwert = (): string => {
+    const config = BARCODE_CONFIG[activeTab];
+    let value = barcodeInput;
+    if (config?.checkDigit && !barcodeValidateMode && value.length === config.length) {
+      const checkDigit = activeTab === 'upca' ? calculateUPCCheckDigit(value) : calculateEANCheckDigit(value);
+      value = value + checkDigit;
+    }
+    return value;
+  };
+  // Dateiname mit Barcode-Nummer, z. B. ean13-4042874010217.png (Sonderzeichen aus Code 128/39 ersetzt)
+  const barcodeDateiname = (endung: string): string => {
+    const nummer = barcodeVollwert().replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+    return `${activeTab}-${nummer || 'barcode'}.${endung}`;
+  };
+
   // Render barcode when input changes
   useEffect(() => {
     if (!isBarcode || !barcodeRef.current) return;
     const config = BARCODE_CONFIG[activeTab];
     if (!config) return;
 
-    let value = barcodeInput;
+    const value = barcodeVollwert();
     if (!value) {
       while (barcodeRef.current.firstChild) {
         barcodeRef.current.removeChild(barcodeRef.current.firstChild);
       }
       return;
-    }
-
-    // For numeric barcodes, add check digit
-    if (config.checkDigit && !barcodeValidateMode && value.length === config.length) {
-      const checkDigit = activeTab === 'upca' ? calculateUPCCheckDigit(value) : calculateEANCheckDigit(value);
-      value = value + checkDigit;
     }
 
     try {
@@ -3497,7 +3507,7 @@ export default function App() {
                           ctx.fillRect(0, 0, canvas.width, canvas.height);
                           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                           const a = document.createElement('a');
-                          a.download = `${activeTab}-barcode.png`;
+                          a.download = barcodeDateiname('png');
                           a.href = canvas.toDataURL('image/png');
                           a.click();
                           URL.revokeObjectURL(url);
@@ -3521,7 +3531,7 @@ export default function App() {
                         const svgData = new XMLSerializer().serializeToString(barcodeRef.current);
                         const blob = new Blob([svgData], { type: 'image/svg+xml' });
                         const a = document.createElement('a');
-                        a.download = `${activeTab}-barcode.svg`;
+                        a.download = barcodeDateiname('svg');
                         a.href = URL.createObjectURL(blob);
                         a.click();
                         URL.revokeObjectURL(a.href);
