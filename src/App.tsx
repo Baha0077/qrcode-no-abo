@@ -14,6 +14,8 @@ import {
 import { buildCalendarEvent } from './ical';
 import { LANGUAGES, LangCode } from './i18n';
 import { translations } from './translations';
+import SeoInhalt from './components/SeoInhalt';
+import { SEO_SEITEN } from './seo/inhalte';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -3290,7 +3292,10 @@ export default function App() {
 
   // ─── Dynamic Page Title ──────────────────────────────────────────────────
   useEffect(() => {
-    if (!showGenerator) {
+    const seoSeite = lang === 'de' ? SEO_SEITEN[location.pathname] : undefined;
+    if (seoSeite) {
+      document.title = `${seoSeite.titel} | qrcode-no-abo.de`;
+    } else if (!showGenerator) {
       document.title = 'QR-Code & Barcode Generator — Kostenlos, ohne Abo | qrcode-no-abo.de';
     } else {
       const card = FEATURE_CARDS.find(c => c.id === activeTab);
@@ -3303,7 +3308,7 @@ export default function App() {
     // tracking it as a dep would cause an infinite effect loop. `lang` already
     // covers the translation-change case that matters for the title.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showGenerator, activeTab, lang]);
+  }, [showGenerator, activeTab, lang, location.pathname]);
 
   // ─── Render ─────────────────────────────────────────────────────────────────
 
@@ -4023,6 +4028,8 @@ export default function App() {
           </section>
         </>
       )}
+
+      <SeoInhalt pfad={location.pathname} lang={lang} />
 
       {/* FAQ Section */}
       <section className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-12">
