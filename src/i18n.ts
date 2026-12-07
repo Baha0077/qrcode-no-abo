@@ -311,6 +311,7 @@ export interface Translations {
   balkenfarbe: string;
   hintergrundfarbe: string;
   schriftgroesse: string;
+  schriftart: string;
   barcodeHoehe: string;
   balkenbreite: string;
   textAnzeigen: string;

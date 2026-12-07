@@ -60,6 +60,7 @@ export const sk: Translations = {
   balkenfarbe: 'Farba čiar',
   hintergrundfarbe: 'Farba pozadia',
   schriftgroesse: 'Veľkosť písma',
+  schriftart: 'Písmo',
   barcodeHoehe: 'Výška čiarového kódu',
   balkenbreite: 'Šírka čiar',
   textAnzeigen: 'Zobraziť text pod čiarovým kódom',

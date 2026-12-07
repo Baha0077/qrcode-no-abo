@@ -60,6 +60,7 @@ export const da: Translations = {
   balkenfarbe: 'Stregfarve',
   hintergrundfarbe: 'Baggrundsfarve',
   schriftgroesse: 'Skriftstørrelse',
+  schriftart: 'Skrifttype',
   barcodeHoehe: 'Stregkodehøjde',
   balkenbreite: 'Stregbredde',
   textAnzeigen: 'Vis tekst under stregkoden',

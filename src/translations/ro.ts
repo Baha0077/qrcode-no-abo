@@ -60,6 +60,7 @@ export const ro: Translations = {
   balkenfarbe: 'Culoarea barelor',
   hintergrundfarbe: 'Culoarea fundalului',
   schriftgroesse: 'M\u0103rimea fontului',
+  schriftart: 'Font',
   barcodeHoehe: '\u00cen\u0103l\u021bimea codului de bare',
   balkenbreite: 'L\u0103\u021bimea barelor',
   textAnzeigen: 'Afi\u0219are text sub codul de bare',

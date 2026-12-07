@@ -60,6 +60,7 @@ export const fi: Translations = {
   balkenfarbe: 'Palkin väri',
   hintergrundfarbe: 'Taustaväri',
   schriftgroesse: 'Kirjasinkoko',
+  schriftart: 'Kirjasin',
   barcodeHoehe: 'Viivakoodin korkeus',
   balkenbreite: 'Palkin leveys',
   textAnzeigen: 'Näytä teksti viivakoodin alla',

@@ -150,6 +150,7 @@ export const pl: Translations = {
   balkenfarbe: 'Kolor kresek',
   hintergrundfarbe: 'Kolor tła',
   schriftgroesse: 'Rozmiar czcionki',
+  schriftart: 'Czcionka',
   barcodeHoehe: 'Wysokość kodu kreskowego',
   balkenbreite: 'Szerokość kresek',
   textAnzeigen: 'Pokaż tekst pod kodem kreskowym',

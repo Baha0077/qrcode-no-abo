@@ -150,6 +150,7 @@ export const nl: Translations = {
   balkenfarbe: 'Balkkleur',
   hintergrundfarbe: 'Achtergrondkleur',
   schriftgroesse: 'Lettergrootte',
+  schriftart: 'Lettertype',
   barcodeHoehe: 'Streepjescodehoogte',
   balkenbreite: 'Balkbreedte',
   textAnzeigen: 'Tekst onder streepjescode tonen',

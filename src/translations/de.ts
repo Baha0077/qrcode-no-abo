@@ -290,6 +290,7 @@ export const de: Translations = {
   balkenfarbe: 'Balkenfarbe',
   hintergrundfarbe: 'Hintergrundfarbe',
   schriftgroesse: 'Schriftgröße',
+  schriftart: 'Schriftart',
   barcodeHoehe: 'Barcode-Höhe',
   balkenbreite: 'Balkenbreite',
   textAnzeigen: 'Text unter Barcode anzeigen',

@@ -60,6 +60,7 @@ export const lt: Translations = {
   balkenfarbe: 'Juostelių spalva',
   hintergrundfarbe: 'Fono spalva',
   schriftgroesse: 'Šrifto dydis',
+  schriftart: 'Šriftas',
   barcodeHoehe: 'Brūkšninio kodo aukštis',
   balkenbreite: 'Juostelių plotis',
   textAnzeigen: 'Rodyti tekstą po brūkšniniu kodu',

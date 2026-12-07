@@ -269,6 +269,7 @@ export const en: Translations = {
   balkenfarbe: 'Bar color',
   hintergrundfarbe: 'Background color',
   schriftgroesse: 'Font size',
+  schriftart: 'Font',
   barcodeHoehe: 'Barcode height',
   balkenbreite: 'Bar width',
   textAnzeigen: 'Show text below barcode',

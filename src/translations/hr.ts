@@ -60,6 +60,7 @@ export const hr: Translations = {
   balkenfarbe: 'Boja crtica',
   hintergrundfarbe: 'Boja pozadine',
   schriftgroesse: 'Veličina fonta',
+  schriftart: 'Font',
   barcodeHoehe: 'Visina barkoda',
   balkenbreite: 'Širina crtica',
   textAnzeigen: 'Prikaži tekst ispod barkoda',

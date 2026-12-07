@@ -60,6 +60,7 @@ export const et: Translations = {
   balkenfarbe: 'Triipude värv',
   hintergrundfarbe: 'Taustavärv',
   schriftgroesse: 'Kirjasuurus',
+  schriftart: 'Kirjatüüp',
   barcodeHoehe: 'Vöötkoodi kõrgus',
   balkenbreite: 'Triipude laius',
   textAnzeigen: 'Kuva tekst vöötkoodi all',

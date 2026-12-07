@@ -2,6 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import JsBarcode from 'jsbarcode';
+// OCR-B (Matthew Skala 2011, nach Norbert Schwarz 1986; aus bwip-js)
+import ocrbFontFileUrl from './fonts/OCRB7.ttf';
 import {
   QrCode, Download, Copy, User, Mail, Phone, Building, MapPin,
   Globe, Linkedin, FileText, Link, Upload, X, Shield, Smartphone,
@@ -89,7 +91,9 @@ function calculateEANCheckDigit(digits: string): number {
   let sum = 0;
   for (let i = 0; i < len; i++) {
     const d = parseInt(digits[i]);
-    sum += d * ((i % 2 === 0) ? 1 : 3);
+    // GS1: von rechts gezählt erhält die letzte Datenziffer Gewicht 3, dann abwechselnd 1/3
+    // (gilt für EAN-13, EAN-8 und ITF-14/GTIN-14 gleichermaßen)
+    sum += d * (((len - i) % 2 === 1) ? 3 : 1);
   }
   const remainder = sum % 10;
   return remainder === 0 ? 0 : 10 - remainder;
@@ -105,16 +109,14 @@ function calculateUPCCheckDigit(digits: string): number {
   return remainder === 0 ? 0 : 10 - remainder;
 }
 
-function getCheckDigitSteps(digits: string, type: string): { multiplied: string[]; sum: number; nextMultiple: number; checkDigit: number } {
+function getCheckDigitSteps(digits: string, _type: string): { multiplied: string[]; sum: number; nextMultiple: number; checkDigit: number } {
   const multiplied: string[] = [];
   let sum = 0;
-  const isUPC = type === 'upca';
 
   for (let i = 0; i < digits.length; i++) {
     const d = parseInt(digits[i]);
-    const weight = isUPC
-      ? ((i % 2 === 0) ? 3 : 1)
-      : ((i % 2 === 0) ? 1 : 3);
+    // GS1-Gewichtung von rechts: letzte Datenziffer ×3, dann abwechselnd ×1/×3 (UPC-A ergibt so 3,1,3,…)
+    const weight = ((digits.length - i) % 2 === 1) ? 3 : 1;
     const product = d * weight;
     multiplied.push(`${d} × ${weight} = ${product}`);
     sum += product;
@@ -1830,6 +1832,17 @@ function LanguageSelector({ lang, setLang }: { lang: LangCode; setLang: (l: Lang
   );
 }
 
+
+// Schriftarten für die Klarschrift unter dem Barcode (OCR-B = übliche Schrift auf EAN-Etiketten, ISO 1073-2)
+const BARCODE_FONTS = {
+  ocrb: { label: 'OCR-B (EAN-Standard)', family: "'OCR-B', monospace" },
+  arial: { label: 'Arial', family: 'Arial, Helvetica, sans-serif' },
+  monospace: { label: 'Monospace', family: 'monospace' },
+  times: { label: 'Times New Roman', family: "'Times New Roman', Times, serif" },
+  verdana: { label: 'Verdana', family: 'Verdana, Geneva, sans-serif' },
+} as const;
+type BarcodeFontKey = keyof typeof BARCODE_FONTS;
+
 export default function App() {
   // Language
   const [lang, setLang] = useState<LangCode>(() => {
@@ -2034,6 +2047,23 @@ export default function App() {
   const [barcodeColor, setBarcodeColor] = useState('#000000');
   const [barcodeBgColor, setBarcodeBgColor] = useState('#FFFFFF');
   const [barcodeFontSize, setBarcodeFontSize] = useState<'S' | 'M' | 'L'>('M');
+  const [barcodeFont, setBarcodeFont] = useState<BarcodeFontKey>('ocrb');
+  // OCR-B als Data-URL, damit sie im SVG eingebettet ist (SVG-/PNG-Export ohne externe Schrift)
+  const [ocrbDataUrl, setOcrbDataUrl] = useState<string | null>(null);
+  useEffect(() => {
+    let aktiv = true;
+    fetch(ocrbFontFileUrl)
+      .then(r => r.blob())
+      .then(blob => new Promise<string>((res, rej) => {
+        const fr = new FileReader();
+        fr.onload = () => res(fr.result as string);
+        fr.onerror = rej;
+        fr.readAsDataURL(blob);
+      }))
+      .then(url => { if (aktiv) setOcrbDataUrl(url); })
+      .catch(() => { /* Schrift nicht ladbar: Browser nimmt die Ersatzschrift monospace */ });
+    return () => { aktiv = false; };
+  }, []);
   const [barcodeHeight, setBarcodeHeight] = useState(100);
   const [barcodeBarWidth, setBarcodeBarWidth] = useState(2);
   const [barcodeShowText, setBarcodeShowText] = useState(true);
@@ -2325,17 +2355,25 @@ export default function App() {
         height: barcodeHeight,
         displayValue: barcodeShowText,
         fontSize: barcodeFontSize === 'S' ? 14 : barcodeFontSize === 'M' ? 18 : 24,
+        font: BARCODE_FONTS[barcodeFont].family,
         lineColor: barcodeColor,
         background: barcodeBgColor,
         margin: 10,
-        flat: true,
+        // EAN/UPC im Norm-Layout: Ziffern unter den Balken verteilt, Randzeichen verlängert
+        flat: false,
       });
+      // OCR-B ins SVG einbetten, damit Vorschau, SVG- und PNG-Export dieselbe Schrift zeigen
+      if (barcodeFont === 'ocrb' && ocrbDataUrl && barcodeRef.current) {
+        const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+        style.textContent = `@font-face{font-family:'OCR-B';src:url(${ocrbDataUrl}) format('truetype');}`;
+        barcodeRef.current.insertBefore(style, barcodeRef.current.firstChild);
+      }
     } catch {
       while (barcodeRef.current && barcodeRef.current.firstChild) {
         barcodeRef.current.removeChild(barcodeRef.current.firstChild);
       }
     }
-  }, [barcodeInput, activeTab, barcodeBarWidth, barcodeHeight, barcodeShowText, barcodeFontSize, barcodeColor, barcodeBgColor, barcodeValidateMode, isBarcode]);
+  }, [barcodeInput, activeTab, barcodeBarWidth, barcodeHeight, barcodeShowText, barcodeFontSize, barcodeFont, ocrbDataUrl, barcodeColor, barcodeBgColor, barcodeValidateMode, isBarcode]);
 
   // ─── Input field helper ────────────────────────────────────────────────────
 
@@ -3405,6 +3443,21 @@ export default function App() {
                           </button>
                         ))}
                       </div>
+                    </div>
+
+                    {/* Font family */}
+                    <div>
+                      <label htmlFor="barcode-font" className="text-sm font-medium text-gray-700 mb-1 block">{t.schriftart}</label>
+                      <select
+                        id="barcode-font"
+                        value={barcodeFont}
+                        onChange={e => setBarcodeFont(e.target.value as BarcodeFontKey)}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-sm cursor-pointer focus:ring-2 focus:ring-red-500 outline-none"
+                      >
+                        {(Object.keys(BARCODE_FONTS) as BarcodeFontKey[]).map(k => (
+                          <option key={k} value={k} style={{ fontFamily: BARCODE_FONTS[k].family }}>{BARCODE_FONTS[k].label}</option>
+                        ))}
+                      </select>
                     </div>
 
                     {/* Colors */}

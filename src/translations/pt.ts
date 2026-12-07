@@ -153,6 +153,7 @@ export const pt: Translations = {
   balkenfarbe: 'Cor das barras',
   hintergrundfarbe: 'Cor de fundo',
   schriftgroesse: 'Tamanho da fonte',
+  schriftart: 'Fonte',
   barcodeHoehe: 'Altura do código de barras',
   balkenbreite: 'Largura das barras',
   textAnzeigen: 'Mostrar texto abaixo do código de barras',

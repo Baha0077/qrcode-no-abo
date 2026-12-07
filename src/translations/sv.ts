@@ -60,6 +60,7 @@ export const sv: Translations = {
   balkenfarbe: 'Streckf\u00e4rg',
   hintergrundfarbe: 'Bakgrundsf\u00e4rg',
   schriftgroesse: 'Teckenstorlek',
+  schriftart: 'Typsnitt',
   barcodeHoehe: 'Streckkodsh\u00f6jd',
   balkenbreite: 'Streckbredd',
   textAnzeigen: 'Visa text under streckkoden',

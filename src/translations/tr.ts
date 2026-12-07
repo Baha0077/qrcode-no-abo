@@ -150,6 +150,7 @@ export const tr: Translations = {
   balkenfarbe: 'Çubuk rengi',
   hintergrundfarbe: 'Arka plan rengi',
   schriftgroesse: 'Yazı tipi boyutu',
+  schriftart: 'Yazı tipi',
   barcodeHoehe: 'Barkod yüksekliği',
   balkenbreite: 'Çubuk genişliği',
   textAnzeigen: 'Barkodun altında metin göster',

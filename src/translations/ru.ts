@@ -150,6 +150,7 @@ export const ru: Translations = {
   balkenfarbe: 'Цвет полос',
   hintergrundfarbe: 'Цвет фона',
   schriftgroesse: 'Размер шрифта',
+  schriftart: 'Шрифт',
   barcodeHoehe: 'Высота штрихкода',
   balkenbreite: 'Ширина полос',
   textAnzeigen: 'Показать текст под штрихкодом',

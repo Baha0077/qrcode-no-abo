@@ -115,6 +115,7 @@ export const cs: Translations = {
   balkenfarbe: 'Barva čar',
   hintergrundfarbe: 'Barva pozadí',
   schriftgroesse: 'Velikost písma',
+  schriftart: 'Písmo',
   barcodeHoehe: 'Výška čárového kódu',
   balkenbreite: 'Šířka čar',
   textAnzeigen: 'Zobrazit text pod čárovým kódem',

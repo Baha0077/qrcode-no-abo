@@ -60,6 +60,7 @@ export const lv: Translations = {
   balkenfarbe: 'Svītru krāsa',
   hintergrundfarbe: 'Fona krāsa',
   schriftgroesse: 'Fonta lielums',
+  schriftart: 'Fonts',
   barcodeHoehe: 'Svītrkoda augstums',
   balkenbreite: 'Svītru platums',
   textAnzeigen: 'Rādīt tekstu zem svītrkoda',

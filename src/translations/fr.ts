@@ -269,6 +269,7 @@ export const fr: Translations = {
   balkenfarbe: 'Couleur des barres',
   hintergrundfarbe: 'Couleur de fond',
   schriftgroesse: 'Taille de police',
+  schriftart: 'Police',
   barcodeHoehe: 'Hauteur du code-barres',
   balkenbreite: 'Largeur des barres',
   textAnzeigen: 'Afficher le texte sous le code-barres',

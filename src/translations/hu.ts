@@ -60,6 +60,7 @@ export const hu: Translations = {
   balkenfarbe: 'Vonalsz\u00edn',
   hintergrundfarbe: 'H\u00e1tt\u00e9rsz\u00edn',
   schriftgroesse: 'Bet\u0171m\u00e9ret',
+  schriftart: 'Betűtípus',
   barcodeHoehe: 'Vonalk\u00f3d magass\u00e1g',
   balkenbreite: 'Vonalsz\u00e9less\u00e9g',
   textAnzeigen: 'Sz\u00f6veg megjelen\u00edt\u00e9se a vonalk\u00f3d alatt',

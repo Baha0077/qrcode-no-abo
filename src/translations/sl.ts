@@ -60,6 +60,7 @@ export const sl: Translations = {
   balkenfarbe: 'Barva črt',
   hintergrundfarbe: 'Barva ozadja',
   schriftgroesse: 'Velikost pisave',
+  schriftart: 'Pisava',
   barcodeHoehe: 'Višina črtne kode',
   balkenbreite: 'Širina črt',
   textAnzeigen: 'Prikaži besedilo pod črtno kodo',
