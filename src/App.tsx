@@ -3363,7 +3363,8 @@ export default function App() {
       {/* Header */}
       <header className={`bg-gradient-to-r from-red-700 via-red-600 to-rose-600 text-white relative ${!showGenerator ? 'hidden' : ''}`}>
         <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-3 sm:py-5">
-          <div className="flex flex-col items-center text-center">
+          {/* Platz rechts für den absolut positionierten Sprachschalter, damit lange Titel nicht darunter laufen */}
+          <div className="flex flex-col items-center text-center pt-10 sm:pt-0 sm:px-40">
             <div className="flex items-center gap-3 mb-1">
               <div className="p-2.5 bg-white/15 rounded-xl backdrop-blur-sm">
                 <QrCode className="w-8 h-8 sm:w-10 sm:h-10" />
